@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentRail Reddit Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<style>
+:root{
+  --bg:#0b0d12; --panel:#12151d; --panel2:#171b25; --line:#232838; --text:#e8eaf0; --muted:#8b93a7;
+  --accent:#ff5a1f; --accent2:#6c8cff; --green:#2ecc8f; --yellow:#f5b942; --red:#ef5b6b; --purple:#a78bfa; --teal:#2dd4bf;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 20px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#ff7a45,#ff4500);display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.2px}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.meta-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted)}
+.badge b{color:var(--text);font-weight:600}
+.badge.warn{border-color:#5a4520;color:var(--yellow)}
+.client-strip{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
+.client-strip b{color:var(--text);font-weight:600}
+nav.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+nav.tabs button{background:none;border:none;color:var(--muted);padding:11px 14px;font:inherit;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs button.active{color:var(--text);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--text)}
+.tab{display:none} .tab.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent2)}
+.kpi.o:before{background:var(--accent)} .kpi.g:before{background:var(--green)} .kpi.p:before{background:var(--purple)} .kpi.t:before{background:var(--teal)} .kpi.y:before{background:var(--yellow)}
+.kpi .label{color:var(--muted);font-size:12.5px;font-weight:500}
+.kpi .value{font-size:28px;font-weight:700;margin-top:6px;letter-spacing:-.5px}
+.kpi .hint{color:var(--muted);font-size:12px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:18px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h2 span.muted{color:var(--muted);font-weight:400;font-size:12.5px}
+.chart-box{position:relative;height:280px}
+.empty{border:1px dashed #2d3447;border-radius:12px;padding:28px 18px;text-align:center;color:var(--muted);background:rgba(255,255,255,.012)}
+.empty .tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--yellow);border:1px solid #5a4520;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.empty .t{color:var(--text);font-weight:600;margin-bottom:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input[type=search], .toolbar select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px;font:inherit;font-size:13px;outline:none}
+.toolbar input[type=search]{min-width:240px;flex:1}
+.toolbar input:focus, .toolbar select:focus{border-color:var(--accent2)}
+.toolbar .count{margin-left:auto;color:var(--muted);font-size:12.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:var(--panel2);border:none;color:var(--muted);padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.active{background:#26304a;color:var(--text)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.3px;background:var(--panel2);cursor:pointer;white-space:nowrap;user-select:none}
+th.nosort{cursor:default}
+th .arrow{opacity:.6;font-size:10px;margin-left:3px}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.title{min-width:240px;font-weight:500}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.pill.Identified{background:#1e2740;color:#9db2ff;border-color:#2d3a63}
+.pill.ReachedOut,.pill.Scheduled{background:#3a2f14;color:#f5c869;border-color:#5a4520}
+.pill.Replied{background:#15343a;color:#5fe0d0;border-color:#21545c}
+.pill.CallBooked{background:#2b2145;color:#bda6ff;border-color:#44346b}
+.pill.Closed,.pill.Live{background:#14352a;color:#5fe0ad;border-color:#1f5441}
+.pill.NotInterested,.pill.Removed{background:#3a1a20;color:#f28a96;border-color:#5c2730}
+.pill.Draft,.pill.Locked,.pill.other{background:#22283a;color:#b8bfd1;border-color:#333b52}
+.funnel{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media (max-width:900px){.funnel{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.funnel{grid-template-columns:repeat(2,1fr)}}
+.fstep{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:border-color .15s}
+.fstep:hover,.fstep.active{border-color:var(--accent2)}
+.fstep .n{font-size:22px;font-weight:700;margin-top:6px}
+.fstep .bar{height:5px;border-radius:3px;background:#22283a;margin-top:8px;overflow:hidden}
+.fstep .bar i{display:block;height:100%;background:var(--accent2)}
+.bars .row{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}
+.bars .track{height:10px;background:#1d2230;border-radius:6px;overflow:hidden}
+.bars .track i{display:block;height:100%;background:linear-gradient(90deg,#ff7a45,#ff4500);border-radius:6px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+.kv div:nth-child(even){font-weight:600;font-variant-numeric:tabular-nums}
+ul.log{list-style:none;padding:0;margin:0;font-size:13px}
+ul.log li{padding:8px 0;border-bottom:1px solid var(--line)}
+ul.log li:last-child{border-bottom:none}
+ul.log .d{color:var(--muted);font-size:12px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+.err{background:#3a1a20;border:1px solid #5c2730;color:#f28a96;padding:12px 16px;border-radius:12px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1>AgentRail Reddit Dashboard</h1>
+        <div class="sub" id="subtitle">Posts · Analytics &amp; tracking · Qualified leads</div>
+      </div>
+    </div>
+    <div class="meta-right">
+      <div class="badge" id="updatedBadge">Last updated: —</div>
+      <div class="badge warn" id="statusBadge" hidden>Awaiting data</div>
+    </div>
+  </header>
+
+  <div id="loadError" class="err" hidden>Could not load dashboard data. Make sure <code>data.js</code> is in the same folder as <code>index.html</code>.</div>
+
+  <div class="client-strip" id="clientStrip"></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="posts">Reddit Posts</button>
+    <button data-tab="analytics">Analytics &amp; Tracking</button>
+    <button data-tab="leads">Qualified Leads &amp; Outreach</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section class="tab active" id="tab-overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h2>Performance over time <span class="muted" id="ovTrendNote"></span></h2><div id="ovTrend"></div></div>
+      <div class="card"><h2>Lead status</h2><div id="ovLeadStatus"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Top posts <span class="muted">by views</span></h2><div id="ovTopPosts"></div></div>
+      <div class="card"><h2>Daily update log</h2><ul class="log" id="updateLog"></ul></div>
+    </div>
+  </section>
+
+  <!-- POSTS -->
+  <section class="tab" id="tab-posts">
+    <div class="card">
+      <h2>Reddit posts <span class="muted" id="postsSummary"></span></h2>
+      <div class="toolbar">
+        <input type="search" id="postSearch" placeholder="Search title, subreddit, topic, notes…">
+        <select id="postSub"><option value="">All subreddits</option></select>
+        <select id="postStatus"><option value="">All statuses</option></select>
+        <select id="postType"><option value="">All types</option></select>
+        <span class="count" id="postCount"></span>
+      </div>
+      <div id="postsTable"></div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section class="tab" id="tab-analytics">
+    <div class="kpis" id="anKpis"></div>
+    <div class="card">
+      <h2>Performance over time
+        <span class="seg" id="granSeg"><button data-g="day" class="active">Daily</button><button data-g="week">Weekly</button></span>
+      </h2>
+      <div id="anTrend"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Subreddit breakdown <span class="muted">views</span></h2><div id="subBreakdown" class="bars"></div></div>
+      <div class="card"><h2>Engagement summary</h2><div id="engSummary"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>UTM campaign tracking</h2><div id="utmTable"></div></div>
+      <div class="card"><h2>Referral traffic</h2><div id="refTable"></div></div>
+    </div>
+  </section>
+
+  <!-- LEADS -->
+  <section class="tab" id="tab-leads">
+    <div class="kpis" id="leadKpis"></div>
+    <div class="card"><h2>Outreach funnel <span class="muted">click a stage to filter</span></h2><div class="funnel" id="funnel"></div></div>
+    <div class="card">
+      <h2>Leads</h2>
+      <div class="toolbar">
+        <input type="search" id="leadSearch" placeholder="Search handle, company, source, notes…">
+        <select id="leadStatus"><option value="">All statuses</option></select>
+        <select id="leadSub"><option value="">All source subreddits</option></select>
+        <select id="leadChannel"><option value="">All channels</option></select>
+        <span class="count" id="leadCount"></span>
+      </div>
+      <div id="leadsTable"></div>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var D = window.AGENTRAIL_DATA || null;
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+  function num(v){ return (typeof v==="number" && isFinite(v)) ? v : null; }
+  function fmt(v){ if(v==null) return "—"; return Number(v).toLocaleString("en-IN"); }
+  function sum(arr, key){ var t=0, any=false; arr.forEach(function(x){ var v=num(x[key]); if(v!=null){t+=v; any=true;} }); return any?t:null; }
+  function pct(a,b){ if(!b) return null; return (a/b*100); }
+  function fmtPct(p){ return p==null ? "—" : p.toFixed(1)+"%"; }
+  function fmtDate(d){ if(!d) return "—"; var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d); if(!m) return esc(d); var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; return months[+m[2]-1]+" "+(+m[3])+", "+m[1]; }
+  function pillClass(s){ var c=String(s||"").replace(/\s+/g,""); return c || "other"; }
+  function pill(s){ return s ? '<span class="pill '+esc(pillClass(s))+'">'+esc(s)+'</span>' : '<span class="muted">—</span>'; }
+  function empty(title, msg){ return '<div class="empty"><div class="tag">Awaiting data</div><div class="t">'+esc(title)+'</div><div>'+esc(msg)+'</div></div>'; }
+  function uniq(arr){ var seen={}, out=[]; arr.forEach(function(x){ if(x && !seen[x]){seen[x]=1; out.push(x);} }); return out.sort(); }
+  function fillSelect(sel, values, prefix){ values.forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=(prefix||"")+v; sel.appendChild(o); }); }
+  function link(url, text){ if(!url) return esc(text); var safe=/^https?:\/\//i.test(url)?url:null; return safe ? '<a href="'+esc(safe)+'" target="_blank" rel="noopener">'+esc(text)+'</a>' : esc(text); }
+
+  function start(data){
+    if(!data){ document.getElementById("loadError").hidden=false; return; }
+    var meta = data.meta || {};
+    var posts = Array.isArray(data.posts)? data.posts : [];
+    var leads = Array.isArray(data.leads)? data.leads : [];
+    var analytics = data.analytics || {};
+    var daily = Array.isArray(analytics.daily)? analytics.daily : [];
+    var utm = Array.isArray(analytics.utm)? analytics.utm : [];
+    var refs = Array.isArray(analytics.referrals)? analytics.referrals : [];
+    var leadStatuses = (data.statuses && data.statuses.lead) || ["Identified","Reached Out","Replied","Call Booked","Closed","Not Interested"];
+    var postStatuses = (data.statuses && data.statuses.post) || [];
+    var postById = {}; posts.forEach(function(p){ if(p.id) postById[p.id]=p; });
+
+    // Header
+    document.getElementById("updatedBadge").innerHTML = "Last updated: <b>"+esc(meta.last_updated_label || meta.last_updated || "—")+"</b>";
+    var awaiting = posts.length===0 && leads.length===0 && daily.length===0;
+    if(awaiting) document.getElementById("statusBadge").hidden=false;
+
+    var c = data.client || {};
+    var contacts = (c.contacts||[]).map(function(x){ return esc(x.name)+" ("+esc(x.role)+(x.x?", "+esc(x.x):"")+")"; }).join(" · ");
+    document.getElementById("clientStrip").innerHTML =
+      '<span>Client: <b>'+link(c.client_site||meta.client_site, c.name||meta.client||"AgentRail")+'</b></span>'+
+      (c.batch?'<span>Batch: <b>'+esc(c.batch)+'</b></span>':'')+
+      (c.x_handle?'<span>X: <b>'+esc(c.x_handle)+'</b></span>':'')+
+      (contacts?'<span>Team: <b>'+contacts+'</b></span>':'')+
+      (c.launch_note?'<span><b>'+link(c.launch_post, c.launch_note)+'</b></span>':'');
+    document.getElementById("footer").textContent = "AgentRail Reddit · data from data.json / data.js · all times IST";
+
+    // Derived metrics
+    var qualified = leads.filter(function(l){ return l.qualified !== false; });
+    var reachedStatuses = ["Reached Out","Replied","Call Booked","Closed","Not Interested"];
+    var reached = qualified.filter(function(l){ return l.reached_out_date || reachedStatuses.indexOf(l.status)>=0; });
+    var replied = qualified.filter(function(l){ return ["Replied","Call Booked","Closed"].indexOf(l.status)>=0; });
+    var booked = qualified.filter(function(l){ return ["Call Booked","Closed"].indexOf(l.status)>=0; });
+    var closed = qualified.filter(function(l){ return l.status==="Closed"; });
+
+    var totalViews = daily.length ? sum(daily,"views") : sum(posts,"views");
+    var totalUp = posts.length ? sum(posts,"upvotes") : sum(daily,"upvotes");
+    var totalComments = posts.length ? sum(posts,"comments") : sum(daily,"comments");
+    var totalClicks = daily.length && sum(daily,"clicks")!=null ? sum(daily,"clicks") : (posts.length ? sum(posts,"clicks") : sum(utm,"clicks"));
+
+    // KPI cards
+    function kpi(label, value, hint, cls){ return '<div class="kpi '+(cls||'')+'"><div class="label">'+esc(label)+'</div><div class="value">'+value+'</div><div class="hint">'+esc(hint||"")+'</div></div>'; }
+    var awaitingHint = "Awaiting data";
+    document.getElementById("kpis").innerHTML =
+      kpi("Total posts", posts.length, posts.length? uniq(posts.map(function(p){return p.subreddit;})).length+" subreddits" : awaitingHint, "o") +
+      kpi("Total views", fmt(totalViews), totalViews==null? awaitingHint : "Across posts / daily analytics", "") +
+      kpi("Upvotes", fmt(totalUp), totalUp==null? awaitingHint : "Total upvotes", "g") +
+      kpi("Comments", fmt(totalComments), totalComments==null? awaitingHint : "Total comments", "t") +
+      kpi("Qualified leads reached out", leads.length? reached.length : "0", leads.length? "of "+qualified.length+" qualified leads" : awaitingHint, "p") +
+      kpi("Reply rate", leads.length? fmtPct(pct(replied.length, reached.length)) : "—", leads.length? replied.length+" replied of "+reached.length+" reached" : awaitingHint, "y") +
+      kpi("Conversion rate", leads.length? fmtPct(pct(closed.length, reached.length)) : "—", leads.length? closed.length+" closed of "+reached.length+" reached" : awaitingHint, "g") +
+      kpi("Last updated", '<span style="font-size:16px">'+esc(meta.last_updated_label||"—")+'</span>', "IST", "");
+
+    var charts = {};
+
+    // Tabs
+    var tabs = document.querySelectorAll("#tabs button");
+    function showTab(name){
+      tabs.forEach(function(b){ b.classList.toggle("active", b.dataset.tab===name); });
+      document.querySelectorAll(".tab").forEach(function(s){ s.classList.toggle("active", s.id==="tab-"+name); });
+      try{ if(history.replaceState) history.replaceState(null,"","#"+name); }catch(e){}
+      if(charts) Object.keys(charts).forEach(function(k){ if(charts[k]) charts[k].resize(); });
+    }
+    tabs.forEach(function(b){ b.addEventListener("click", function(){ showTab(b.dataset.tab); }); });
+    var h=(location.hash||"").replace("#",""); if(["overview","posts","analytics","leads"].indexOf(h)>=0) showTab(h);
+
+    // Charts
+    function isoWeekStart(d){ var dt=new Date(d+"T00:00:00Z"); var day=(dt.getUTCDay()+6)%7; dt.setUTCDate(dt.getUTCDate()-day); return dt.toISOString().slice(0,10); }
+    function series(gran){
+      var rows = daily.slice().sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+      if(gran!=="week") return rows;
+      var map={}, order=[];
+      rows.forEach(function(r){
+        var k=isoWeekStart(r.date);
+        if(!map[k]){ map[k]={date:k}; order.push(k); }
+        ["views","upvotes","comments","clicks","signups"].forEach(function(f){ var v=num(r[f]); if(v!=null) map[k][f]=(map[k][f]||0)+v; });
+      });
+      return order.map(function(k){ return map[k]; });
+    }
+    function renderTrend(elId, canvasId, gran){
+      var el=document.getElementById(elId);
+      if(!daily.length){ el.innerHTML = empty("No analytics yet", "Daily views, upvotes, comments and clicks will chart here once analytics are added."); return; }
+      var rows = series(gran);
+      el.innerHTML = '<div class="chart-box"><canvas id="'+canvasId+'"></canvas></div>';
+      if(!window.Chart){
+        // Graceful fallback: table view
+        var t='<div class="table-wrap"><table><thead><tr><th class="nosort">'+(gran==="week"?"Week of":"Date")+'</th><th class="nosort num">Views</th><th class="nosort num">Upvotes</th><th class="nosort num">Comments</th><th class="nosort num">Clicks</th></tr></thead><tbody>';
+        rows.forEach(function(r){ t+='<tr><td>'+fmtDate(r.date)+'</td><td class="num">'+fmt(num(r.views))+'</td><td class="num">'+fmt(num(r.upvotes))+'</td><td class="num">'+fmt(num(r.comments))+'</td><td class="num">'+fmt(num(r.clicks))+'</td></tr>'; });
+        el.innerHTML = t+'</tbody></table></div>';
+        return;
+      }
+      if(charts[canvasId]) charts[canvasId].destroy();
+      var labels = rows.map(function(r){ return (gran==="week"?"Wk ":"")+fmtDate(r.date).replace(/, \d{4}$/,""); });
+      function ds(label, key, color, type){ return {label:label, data:rows.map(function(r){ return num(r[key]); }), borderColor:color, backgroundColor:color+"55", tension:.3, type:type||"line", pointRadius:3, borderWidth:2}; }
+      charts[canvasId] = new Chart(document.getElementById(canvasId), {
+        data:{ labels:labels, datasets:[ ds("Views","views","#6c8cff"), ds("Upvotes","upvotes","#ff5a1f","bar"), ds("Comments","comments","#2dd4bf","bar"), ds("Clicks","clicks","#f5b942") ] },
+        options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
+          plugins:{ legend:{ labels:{ color:"#b8bfd1", boxWidth:12 } } },
+          scales:{ x:{ ticks:{ color:"#8b93a7" }, grid:{ color:"#1d2230" } }, y:{ beginAtZero:true, ticks:{ color:"#8b93a7" }, grid:{ color:"#1d2230" } } } }
+      });
+    }
+    renderTrend("ovTrend","ovTrendCanvas","day");
+    var gran="day";
+    renderTrend("anTrend","anTrendCanvas",gran);
+    document.querySelectorAll("#granSeg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        gran=b.dataset.g;
+        document.querySelectorAll("#granSeg button").forEach(function(x){ x.classList.toggle("active", x===b); });
+        renderTrend("anTrend","anTrendCanvas",gran);
+      });
+    });
+
+    // Lead status (overview)
+    function statusCounts(){ var m={}; leadStatuses.forEach(function(s){ m[s]=0; }); leads.forEach(function(l){ var s=l.status||"Identified"; m[s]=(m[s]||0)+1; }); return m; }
+    (function(){
+      var el=document.getElementById("ovLeadStatus");
+      if(!leads.length){ el.innerHTML = empty("No leads yet", "Qualified leads and their outreach status will show here."); return; }
+      var m=statusCounts(); var max=Math.max.apply(null, Object.keys(m).map(function(k){return m[k];}).concat([1]));
+      el.innerHTML = '<div class="bars">'+Object.keys(m).map(function(k){ return '<div class="row"><div>'+pill(k)+'</div><div class="track"><i style="width:'+(m[k]/max*100)+'%"></i></div><div class="v">'+m[k]+'</div></div>'; }).join("")+'</div>';
+    })();
+
+    // Top posts
+    (function(){
+      var el=document.getElementById("ovTopPosts");
+      if(!posts.length){ el.innerHTML = empty("No posts yet", "Top performing Reddit posts will be ranked here."); return; }
+      var top = posts.slice().sort(function(a,b){ return (num(b.views)||0)-(num(a.views)||0) || (num(b.upvotes)||0)-(num(a.upvotes)||0); }).slice(0,5);
+      var t='<div class="table-wrap"><table><thead><tr><th class="nosort">Post</th><th class="nosort">Subreddit</th><th class="nosort num">Views</th><th class="nosort num">Upvotes</th></tr></thead><tbody>';
+      top.forEach(function(p){ t+='<tr><td class="title">'+link(p.url,p.title)+'</td><td>'+esc(p.subreddit||"—")+'</td><td class="num">'+fmt(num(p.views))+'</td><td class="num">'+fmt(num(p.upvotes))+'</td></tr>'; });
+      el.innerHTML=t+'</tbody></table></div>';
+    })();
+
+    // Update log
+    (function(){
+      var log = meta.update_log || [];
+      document.getElementById("updateLog").innerHTML = log.length ? log.slice().reverse().map(function(u){ return '<li>'+esc(u.summary)+'<div class="d">'+fmtDate(u.date)+(u.time_ist?" · "+esc(u.time_ist):"")+'</div></li>'; }).join("") : '<li class="muted">No updates logged yet.</li>';
+    })();
+
+    // ---------- Sortable table helper ----------
+    function makeTable(opts){
+      var state = { key: opts.defaultSort || null, dir: -1 };
+      function render(){
+        var rows = opts.rows();
+        var el = document.getElementById(opts.target);
+        if(opts.onCount) opts.onCount(rows.length);
+        if(!opts.total){ el.innerHTML = empty(opts.emptyTitle, opts.emptyMsg); return; }
+        if(state.key){
+          var k=state.key, col=opts.cols.filter(function(c){return c.key===k;})[0];
+          rows = rows.slice().sort(function(a,b){
+            var va=col.sortVal?col.sortVal(a):a[k], vb=col.sortVal?col.sortVal(b):b[k];
+            if(va==null && vb==null) return 0; if(va==null) return 1; if(vb==null) return -1;
+            if(typeof va==="number" && typeof vb==="number") return (va-vb)*state.dir;
+            return String(va).localeCompare(String(vb))*state.dir;
+          });
+        }
+        var h='<div class="table-wrap"><table><thead><tr>'+opts.cols.map(function(c){
+          var arrow = state.key===c.key ? '<span class="arrow">'+(state.dir>0?"▲":"▼")+'</span>' : '';
+          return '<th data-k="'+esc(c.key)+'" class="'+(c.num?"num ":"")+(c.nosort?"nosort":"")+'">'+esc(c.label)+arrow+'</th>';
+        }).join("")+'</tr></thead><tbody>';
+        if(!rows.length) h+='<tr><td colspan="'+opts.cols.length+'" class="muted" style="text-align:center;padding:22px">No rows match the current filters.</td></tr>';
+        rows.forEach(function(r){ h+='<tr>'+opts.cols.map(function(c){ return '<td class="'+(c.num?"num ":"")+(c.cls||"")+'">'+c.render(r)+'</td>'; }).join("")+'</tr>'; });
+        el.innerHTML = h+'</tbody></table></div>';
+        el.querySelectorAll("th:not(.nosort)").forEach(function(th){
+          th.addEventListener("click", function(){ var k=th.dataset.k; if(state.key===k) state.dir=-state.dir; else { state.key=k; state.dir = opts.cols.filter(function(c){return c.key===k;})[0].num ? -1 : 1; } render(); });
+        });
+      }
+      return render;
+    }
+    function hay(obj, fields){ return fields.map(function(f){ return obj[f]==null?"":obj[f]; }).join(" ").toLowerCase(); }
+
+    // ---------- Posts ----------
+    fillSelect(document.getElementById("postSub"), uniq(posts.map(function(p){return p.subreddit;})));
+    fillSelect(document.getElementById("postStatus"), uniq(postStatuses.concat(posts.map(function(p){return p.status;}))));
+    fillSelect(document.getElementById("postType"), uniq(posts.map(function(p){return p.type;})));
+    var renderPosts = makeTable({
+      target:"postsTable", total:posts.length, defaultSort:"date",
+      emptyTitle:"No Reddit posts yet", emptyMsg:"AgentRail's Reddit posts (title, subreddit, link, date, status, upvotes, comments, views, clicks) will appear here after the first daily drop.",
+      onCount:function(n){ document.getElementById("postCount").textContent = posts.length ? n+" of "+posts.length+" posts" : ""; },
+      rows:function(){
+        var q=document.getElementById("postSearch").value.trim().toLowerCase();
+        var sub=document.getElementById("postSub").value, st=document.getElementById("postStatus").value, ty=document.getElementById("postType").value;
+        return posts.filter(function(p){
+          if(sub && p.subreddit!==sub) return false;
+          if(st && p.status!==st) return false;
+          if(ty && p.type!==ty) return false;
+          if(q && hay(p,["title","subreddit","topic","type","status","author","notes","utm_campaign"]).indexOf(q)<0) return false;
+          return true;
+        });
+      },
+      cols:[
+        {key:"date", label:"Date", render:function(p){ return fmtDate(p.date)+(p.time_ist?'<div class="muted" style="font-size:11.5px">'+esc(p.time_ist)+'</div>':""); }},
+        {key:"title", label:"Title", cls:"title", render:function(p){ return link(p.url, p.title||"(untitled)")+(p.notes?'<div class="muted" style="font-size:12px;font-weight:400">'+esc(p.notes)+'</div>':""); }},
+        {key:"subreddit", label:"Subreddit", render:function(p){ return esc(p.subreddit||"—"); }},
+        {key:"type", label:"Type / topic", render:function(p){ return esc(p.type||"—")+(p.topic?'<div class="muted" style="font-size:12px">'+esc(p.topic)+'</div>':""); }},
+        {key:"status", label:"Status", render:function(p){ return pill(p.status); }},
+        {key:"views", label:"Views", num:true, sortVal:function(p){return num(p.views);}, render:function(p){ return fmt(num(p.views)); }},
+        {key:"upvotes", label:"Upvotes", num:true, sortVal:function(p){return num(p.upvotes);}, render:function(p){ return fmt(num(p.upvotes)); }},
+        {key:"comments", label:"Comments", num:true, sortVal:function(p){return num(p.comments);}, render:function(p){ return fmt(num(p.comments)); }},
+        {key:"clicks", label:"Clicks", num:true, sortVal:function(p){return num(p.clicks);}, render:function(p){ return fmt(num(p.clicks))+(p.utm_campaign?'<div class="muted" style="font-size:11.5px">'+esc(p.utm_campaign)+'</div>':""); }}
+      ]
+    });
+    ["postSearch","postSub","postStatus","postType"].forEach(function(id){ var e=document.getElementById(id); e.addEventListener("input", renderPosts); e.addEventListener("change", renderPosts); });
+    renderPosts();
+    document.getElementById("postsSummary").textContent = posts.length ? posts.length+" total" : "";
+
+    // ---------- Analytics ----------
+    document.getElementById("anKpis").innerHTML =
+      kpi("Views / impressions", fmt(totalViews), totalViews==null?awaitingHint:"Total", "") +
+      kpi("Upvotes", fmt(totalUp), totalUp==null?awaitingHint:"Total", "o") +
+      kpi("Comments", fmt(totalComments), totalComments==null?awaitingHint:"Total", "t") +
+      kpi("Clicks", fmt(totalClicks), totalClicks==null?awaitingHint:"Outbound / UTM clicks", "y") +
+      kpi("Click-through rate", fmtPct(pct(totalClicks||0, totalViews)), (totalViews&&totalClicks!=null)? "clicks / views" : awaitingHint, "p") +
+      kpi("Engagement rate", fmtPct(pct((totalUp||0)+(totalComments||0), totalViews)), (totalViews&&(totalUp!=null||totalComments!=null))? "(upvotes + comments) / views" : awaitingHint, "g");
+
+    (function(){
+      var el=document.getElementById("subBreakdown");
+      if(!posts.length){ el.innerHTML = empty("No subreddit data yet", "Views by subreddit will be compared here."); return; }
+      var m={}; posts.forEach(function(p){ var s=p.subreddit||"(unknown)"; if(!m[s]) m[s]={views:0,posts:0}; m[s].views += num(p.views)||0; m[s].posts++; });
+      var keys=Object.keys(m).sort(function(a,b){ return m[b].views-m[a].views || m[b].posts-m[a].posts; });
+      var max=Math.max.apply(null, keys.map(function(k){return m[k].views;}).concat([1]));
+      el.innerHTML = keys.map(function(k){ return '<div class="row"><div>'+esc(k)+' <span class="muted">('+m[k].posts+')</span></div><div class="track"><i style="width:'+(m[k].views/max*100)+'%"></i></div><div class="v">'+fmt(m[k].views)+'</div></div>'; }).join("");
+    })();
+
+    (function(){
+      var el=document.getElementById("engSummary");
+      var live = posts.filter(function(p){return p.status==="Live";}).length;
+      var avgUp = posts.length && totalUp!=null ? (totalUp/posts.length) : null;
+      var avgC = posts.length && totalComments!=null ? (totalComments/posts.length) : null;
+      var signups = sum(daily,"signups");
+      if(!posts.length && !daily.length){ el.innerHTML = empty("No engagement data yet", "Averages per post, live post count and signups will be summarised here."); return; }
+      el.innerHTML = '<div class="kv">'+
+        '<div>Posts tracked</div><div>'+posts.length+'</div>'+
+        '<div>Live posts</div><div>'+live+'</div>'+
+        '<div>Subreddits</div><div>'+uniq(posts.map(function(p){return p.subreddit;})).length+'</div>'+
+        '<div>Avg upvotes / post</div><div>'+(avgUp==null?"—":avgUp.toFixed(1))+'</div>'+
+        '<div>Avg comments / post</div><div>'+(avgC==null?"—":avgC.toFixed(1))+'</div>'+
+        '<div>Days of analytics</div><div>'+daily.length+'</div>'+
+        '<div>Signups attributed</div><div>'+fmt(signups)+'</div>'+
+        '</div>';
+    })();
+
+    function simpleTable(elId, rows, cols, title, msg){
+      var el=document.getElementById(elId);
+      if(!rows.length){ el.innerHTML = empty(title, msg); return; }
+      var h='<div class="table-wrap"><table><thead><tr>'+cols.map(function(c){return '<th class="nosort'+(c.num?" num":"")+'">'+esc(c.label)+'</th>';}).join("")+'</tr></thead><tbody>';
+      rows.forEach(function(r){ h+='<tr>'+cols.map(function(c){return '<td class="'+(c.num?"num":"")+'">'+c.render(r)+'</td>';}).join("")+'</tr>'; });
+      el.innerHTML=h+'</tbody></table></div>';
+    }
+    simpleTable("utmTable", utm, [
+      {label:"Campaign", render:function(r){ return esc(r.campaign||"—")+(r.notes?'<div class="muted" style="font-size:12px">'+esc(r.notes)+'</div>':""); }},
+      {label:"Source / medium", render:function(r){ return esc([r.source,r.medium].filter(Boolean).join(" / ")||"—"); }},
+      {label:"Post", render:function(r){ var p=postById[r.post_id]; return p? link(p.url, p.title) : esc(r.post_id||"—"); }},
+      {label:"Clicks", num:true, render:function(r){ return fmt(num(r.clicks)); }},
+      {label:"Conv.", num:true, render:function(r){ return fmt(num(r.conversions)); }}
+    ], "No UTM data yet", "UTM campaigns, clicks and conversions from Reddit traffic will be listed here.");
+    simpleTable("refTable", refs, [
+      {label:"Source", render:function(r){ return esc(r.source||"—")+(r.notes?'<div class="muted" style="font-size:12px">'+esc(r.notes)+'</div>':""); }},
+      {label:"Sessions", num:true, render:function(r){ return fmt(num(r.sessions)); }},
+      {label:"Conv.", num:true, render:function(r){ return fmt(num(r.conversions)); }}
+    ], "No referral data yet", "Referral sessions from Reddit and other sources will be listed here.");
+
+    // ---------- Leads ----------
+    document.getElementById("leadKpis").innerHTML =
+      kpi("Qualified leads", leads.length? qualified.length : "0", leads.length? "Total qualified" : awaitingHint, "p") +
+      kpi("Reached out", leads.length? reached.length : "0", leads.length? fmtPct(pct(reached.length, qualified.length))+" of qualified" : awaitingHint, "o") +
+      kpi("Replied", leads.length? replied.length : "0", leads.length? "Reply rate "+fmtPct(pct(replied.length, reached.length)) : awaitingHint, "t") +
+      kpi("Calls booked", leads.length? booked.length : "0", leads.length? "" : awaitingHint, "y") +
+      kpi("Closed", leads.length? closed.length : "0", leads.length? "Conversion "+fmtPct(pct(closed.length, reached.length)) : awaitingHint, "g");
+
+    var leadStatusSel = document.getElementById("leadStatus");
+    fillSelect(leadStatusSel, uniq(leadStatuses.concat(leads.map(function(l){return l.status;}))));
+    fillSelect(document.getElementById("leadSub"), uniq(leads.map(function(l){return l.source_subreddit || (postById[l.source_post_id]||{}).subreddit;})));
+    fillSelect(document.getElementById("leadChannel"), uniq(leads.map(function(l){return l.channel;})));
+
+    function renderFunnel(){
+      var m=statusCounts(); var max=Math.max.apply(null, Object.keys(m).map(function(k){return m[k];}).concat([1]));
+      var active=leadStatusSel.value;
+      document.getElementById("funnel").innerHTML = leadStatuses.map(function(s){
+        return '<div class="fstep'+(active===s?" active":"")+'" data-s="'+esc(s)+'">'+pill(s)+'<div class="n">'+(m[s]||0)+'</div><div class="bar"><i style="width:'+((m[s]||0)/max*100)+'%"></i></div></div>';
+      }).join("");
+      document.querySelectorAll("#funnel .fstep").forEach(function(f){
+        f.addEventListener("click", function(){ leadStatusSel.value = (leadStatusSel.value===f.dataset.s) ? "" : f.dataset.s; renderLeads(); renderFunnel(); });
+      });
+    }
+    var renderLeadsTable = makeTable({
+      target:"leadsTable", total:leads.length, defaultSort:"last_touch",
+      emptyTitle:"No qualified leads yet", emptyMsg:"Qualified leads reached out to, with their source post, channel, status and notes, will be tracked here.",
+      onCount:function(n){ document.getElementById("leadCount").textContent = leads.length ? n+" of "+leads.length+" leads" : ""; },
+      rows:function(){
+        var q=document.getElementById("leadSearch").value.trim().toLowerCase();
+        var st=leadStatusSel.value, sub=document.getElementById("leadSub").value, ch=document.getElementById("leadChannel").value;
+        return leads.filter(function(l){
+          var lsub = l.source_subreddit || (postById[l.source_post_id]||{}).subreddit || "";
+          if(st && l.status!==st) return false;
+          if(sub && lsub!==sub) return false;
+          if(ch && l.channel!==ch) return false;
+          if(q){ var p=postById[l.source_post_id]; var h=hay(l,["handle","name","company","context","source_subreddit","channel","status","notes"])+" "+(p?String(p.title).toLowerCase():""); if(h.indexOf(q)<0) return false; }
+          return true;
+        });
+      },
+      cols:[
+        {key:"handle", label:"Lead", render:function(l){ return '<b>'+esc(l.handle||l.name||"—")+'</b>'+(l.name && l.handle && l.name!==l.handle?'<div class="muted" style="font-size:12px">'+esc(l.name)+'</div>':""); }},
+        {key:"company", label:"Company / context", render:function(l){ return esc(l.company||"—")+(l.context?'<div class="muted" style="font-size:12px">'+esc(l.context)+'</div>':""); }},
+        {key:"source_subreddit", label:"Source", sortVal:function(l){ return l.source_subreddit || (postById[l.source_post_id]||{}).subreddit; }, render:function(l){ var p=postById[l.source_post_id]; var s=l.source_subreddit || (p&&p.subreddit) || "—"; return esc(s)+(p?'<div style="font-size:12px">'+link(p.url, p.title)+'</div>':(l.source_post_id?'<div class="muted" style="font-size:12px">'+esc(l.source_post_id)+'</div>':"")); }},
+        {key:"channel", label:"Channel", render:function(l){ return esc(l.channel||"—"); }},
+        {key:"status", label:"Status", render:function(l){ return pill(l.status); }},
+        {key:"reached_out_date", label:"Reached out", render:function(l){ return fmtDate(l.reached_out_date); }},
+        {key:"last_touch", label:"Last touch", render:function(l){ return fmtDate(l.last_touch); }},
+        {key:"notes", label:"Notes", nosort:true, render:function(l){ return l.notes? esc(l.notes) : '<span class="muted">—</span>'; }}
+      ]
+    });
+    function renderLeads(){ renderLeadsTable(); renderFunnel(); }
+    ["leadSearch","leadStatus","leadSub","leadChannel"].forEach(function(id){ var e=document.getElementById(id); e.addEventListener("input", renderLeads); e.addEventListener("change", renderLeads); });
+    renderLeads();
+  }
+
+  if(D){ start(D); }
+  else if(location.protocol!=="file:" && window.fetch){
+    fetch("data.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(start).catch(function(){ start(null); });
+  } else { start(null); }
+})();
+</script>
+</body>
+</html>
