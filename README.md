@@ -68,4 +68,12 @@ How the KPIs are calculated:
    ```
 4. Open `index.html` to check, then commit and push.
 
-Current state: created Dec 23, 2026, 11:25 AM IST. No AgentRail Reddit posts, analytics or leads had been shared yet, so every tracking section is empty and marked "Awaiting data".
+## Notion source
+
+Daily source of truth: the Notion database "Agentrail Reddit post tracker", https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3 (view 438944ec3d7c81c88113000c0f8c45be). It sits in another Notion workspace and is shared by public link, so Hriday's Notion connection cannot open it; read it from the public page instead.
+
+Columns: S.No, Title, Subreddit, Date, Impressions, Upvotes, Comments, Post Link, Status (Draft, Final draft, Needs check, Posted, Removed, Skipped). The Account and Removed columns were deleted in Notion.
+
+Mapping: S.No -> notion_sno, Impressions -> views (and impressions), Post Link -> url, Status kept as in Notion. Blank Notion cells stay null. analytics.daily is derived from the posts, one row per post date holding that post's metrics.
+
+Current state: synced from Notion Dec 23, 2026, 3:45 PM IST. 6 posts (S.No 2-7, Dec 13-22). The Notion doc has no qualified leads, UTM or referral data, so those sections show "Awaiting data".

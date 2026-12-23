@@ -75,6 +75,9 @@ td.title{min-width:240px;font-weight:500}
 .pill.CallBooked{background:#292929;color:#e5e5e5;border-color:#4d4d4d}
 .pill.Closed,.pill.Live{background:#2e2e2e;color:#f0f0f0;border-color:#595959}
 .pill.NotInterested,.pill.Removed{background:#141414;color:#8a8a8a;border-color:#2e2e2e}
+.pill.Posted{background:#2e2e2e;color:#f0f0f0;border-color:#595959}
+.pill.Finaldraft,.pill.Needscheck{background:#1f1f1f;color:#cccccc;border-color:#3d3d3d}
+.pill.Skipped{background:#141414;color:#8a8a8a;border-color:#2e2e2e}
 .pill.Draft,.pill.Locked,.pill.other{background:#1a1a1a;color:#9e9e9e;border-color:#333333}
 .funnel{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 @media (max-width:900px){.funnel{grid-template-columns:repeat(3,1fr)}}
@@ -132,7 +135,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
       <div class="card"><h2>Lead status</h2><div id="ovLeadStatus"></div></div>
     </div>
     <div class="grid2">
-      <div class="card"><h2>Top posts <span class="muted">by views</span></h2><div id="ovTopPosts"></div></div>
+      <div class="card"><h2>Top posts <span class="muted">by impressions</span></h2><div id="ovTopPosts"></div></div>
       <div class="card"><h2>Daily update log</h2><ul class="log" id="updateLog"></ul></div>
     </div>
   </section>
@@ -162,7 +165,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
       <div id="anTrend"></div>
     </div>
     <div class="grid2">
-      <div class="card"><h2>Subreddit breakdown <span class="muted">views</span></h2><div id="subBreakdown" class="bars"></div></div>
+      <div class="card"><h2>Subreddit breakdown <span class="muted">impressions</span></h2><div id="subBreakdown" class="bars"></div></div>
       <div class="card"><h2>Engagement summary</h2><div id="engSummary"></div></div>
     </div>
     <div class="grid2">
@@ -241,6 +244,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
     var totalViews = daily.length ? sum(daily,"views") : sum(posts,"views");
     var totalUp = posts.length ? sum(posts,"upvotes") : sum(daily,"upvotes");
     var totalComments = posts.length ? sum(posts,"comments") : sum(daily,"comments");
+    var engPosts = posts.filter(function(p){ return num(p.views) && num(p.upvotes)!=null && num(p.comments)!=null; });
+    var engN = engPosts.length;
+    var engRate = engN ? pct(engPosts.reduce(function(t,p){return t+p.upvotes+p.comments;},0), engPosts.reduce(function(t,p){return t+p.views;},0)) : (daily.length && totalViews ? pct((totalUp||0)+(totalComments||0), totalViews) : null);
     var totalClicks = daily.length && sum(daily,"clicks")!=null ? sum(daily,"clicks") : (posts.length ? sum(posts,"clicks") : sum(utm,"clicks"));
 
     // KPI cards
@@ -248,9 +254,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
     var awaitingHint = "Awaiting data";
     document.getElementById("kpis").innerHTML =
       kpi("Total posts", posts.length, posts.length? uniq(posts.map(function(p){return p.subreddit;})).length+" subreddits" : awaitingHint, "o") +
-      kpi("Total views", fmt(totalViews), totalViews==null? awaitingHint : "Across posts / daily analytics", "") +
-      kpi("Upvotes", fmt(totalUp), totalUp==null? awaitingHint : "Total upvotes", "g") +
-      kpi("Comments", fmt(totalComments), totalComments==null? awaitingHint : "Total comments", "t") +
+      kpi("Total impressions", fmt(totalViews), totalViews==null? awaitingHint : (posts.filter(function(p){return num(p.views)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.views)!=null;}).length+" of "+posts.length+" posts" : "Across all posts"), "") +
+      kpi("Upvotes", fmt(totalUp), totalUp==null? awaitingHint : (posts.filter(function(p){return num(p.upvotes)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.upvotes)!=null;}).length+" of "+posts.length+" posts" : "Total upvotes"), "g") +
+      kpi("Comments", fmt(totalComments), totalComments==null? awaitingHint : (posts.filter(function(p){return num(p.comments)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.comments)!=null;}).length+" of "+posts.length+" posts" : "Total comments"), "t") +
       kpi("Qualified leads reached out", leads.length? reached.length : "0", leads.length? "of "+qualified.length+" qualified leads" : awaitingHint, "p") +
       kpi("Reply rate", leads.length? fmtPct(pct(replied.length, reached.length)) : "—", leads.length? replied.length+" replied of "+reached.length+" reached" : awaitingHint, "y") +
       kpi("Conversion rate", leads.length? fmtPct(pct(closed.length, reached.length)) : "—", leads.length? closed.length+" closed of "+reached.length+" reached" : awaitingHint, "g") +
@@ -271,8 +277,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
 
     // Charts
     function isoWeekStart(d){ var dt=new Date(d+"T00:00:00Z"); var day=(dt.getUTCDay()+6)%7; dt.setUTCDate(dt.getUTCDate()-day); return dt.toISOString().slice(0,10); }
+    var datedPosts = posts.filter(function(p){ return p.date; });
+    var trendRows = daily.length ? daily : datedPosts.map(function(p){ return {date:p.date, views:p.views, upvotes:p.upvotes, comments:p.comments, clicks:p.clicks}; });
+    var trendFromPosts = (!daily.length && datedPosts.length > 0) || (daily.length > 0 && !!analytics.daily_basis);
     function series(gran){
-      var rows = daily.slice().sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+      var rows = trendRows.slice().sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
       if(gran!=="week") return rows;
       var map={}, order=[];
       rows.forEach(function(r){
@@ -284,7 +293,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
     }
     function renderTrend(elId, canvasId, gran){
       var el=document.getElementById(elId);
-      if(!daily.length){ el.innerHTML = empty("No analytics yet", "Daily views, upvotes, comments and clicks will chart here once analytics are added."); return; }
+      if(!trendRows.length){ el.innerHTML = empty("No analytics yet", "Daily views, upvotes, comments and clicks will chart here once analytics are added."); return; }
       var rows = series(gran);
       el.innerHTML = '<div class="chart-box"><canvas id="'+canvasId+'"></canvas></div>';
       if(!window.Chart){
@@ -296,15 +305,21 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
       }
       if(charts[canvasId]) charts[canvasId].destroy();
       var labels = rows.map(function(r){ return (gran==="week"?"Wk ":"")+fmtDate(r.date).replace(/, \d{4}$/,""); });
-      function ds(label, key, color, type){ return {label:label, data:rows.map(function(r){ return num(r[key]); }), borderColor:color, backgroundColor:color+"55", tension:.3, type:type||"line", pointRadius:3, borderWidth:2}; }
+      function ds(label, key, color, type){ return {label:label, data:rows.map(function(r){ return num(r[key]); }), borderColor:color, backgroundColor:color+"55", tension:0, type:type||"line", pointRadius:3, borderWidth:2}; }
       charts[canvasId] = new Chart(document.getElementById(canvasId), {
-        data:{ labels:labels, datasets:[ ds("Views","views","#e5e5e5"), ds("Upvotes","upvotes","#a3a3a3","bar"), ds("Comments","comments","#737373","bar"), ds("Clicks","clicks","#525252") ] },
+        data:{ labels:labels, datasets:[ ds(trendFromPosts?"Impressions":"Views","views","#e5e5e5"), ds("Upvotes","upvotes","#a3a3a3","bar"), ds("Comments","comments","#737373","bar"), ds("Clicks","clicks","#525252") ] },
         options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
           plugins:{ legend:{ labels:{ color:"#b5b5b5", boxWidth:12 } } },
           scales:{ x:{ ticks:{ color:"#8a8a8a" }, grid:{ color:"#1f1f1f" } }, y:{ beginAtZero:true, ticks:{ color:"#8a8a8a" }, grid:{ color:"#1f1f1f" } } } }
       });
     }
     renderTrend("ovTrend","ovTrendCanvas","day");
+    if(trendFromPosts){
+      var tn = "by post date · impressions, upvotes and comments of each post as recorded in Notion";
+      document.getElementById("ovTrendNote").textContent = tn;
+      var an = document.querySelector("#tab-analytics #anTrend").parentNode.querySelector("h2");
+      an.insertAdjacentHTML("beforeend", ' <span class="muted">'+esc(tn)+'</span>');
+    }
     var gran="day";
     renderTrend("anTrend","anTrendCanvas",gran);
     document.querySelectorAll("#granSeg button").forEach(function(b){
@@ -319,7 +334,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
     function statusCounts(){ var m={}; leadStatuses.forEach(function(s){ m[s]=0; }); leads.forEach(function(l){ var s=l.status||"Identified"; m[s]=(m[s]||0)+1; }); return m; }
     (function(){
       var el=document.getElementById("ovLeadStatus");
-      if(!leads.length){ el.innerHTML = empty("No leads yet", "Qualified leads and their outreach status will show here."); return; }
+      if(!leads.length){ el.innerHTML = empty("No leads yet", "Qualified leads and their outreach status will show here. The Notion tracker does not record leads yet."); return; }
       var m=statusCounts(); var max=Math.max.apply(null, Object.keys(m).map(function(k){return m[k];}).concat([1]));
       el.innerHTML = '<div class="bars">'+Object.keys(m).map(function(k){ return '<div class="row"><div>'+pill(k)+'</div><div class="track"><i style="width:'+(m[k]/max*100)+'%"></i></div><div class="v">'+m[k]+'</div></div>'; }).join("")+'</div>';
     })();
@@ -329,7 +344,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
       var el=document.getElementById("ovTopPosts");
       if(!posts.length){ el.innerHTML = empty("No posts yet", "Top performing Reddit posts will be ranked here."); return; }
       var top = posts.slice().sort(function(a,b){ return (num(b.views)||0)-(num(a.views)||0) || (num(b.upvotes)||0)-(num(a.upvotes)||0); }).slice(0,5);
-      var t='<div class="table-wrap"><table><thead><tr><th class="nosort">Post</th><th class="nosort">Subreddit</th><th class="nosort num">Views</th><th class="nosort num">Upvotes</th></tr></thead><tbody>';
+      var t='<div class="table-wrap"><table><thead><tr><th class="nosort">Post</th><th class="nosort">Subreddit</th><th class="nosort num">Impressions</th><th class="nosort num">Upvotes</th></tr></thead><tbody>';
       top.forEach(function(p){ t+='<tr><td class="title">'+link(p.url,p.title)+'</td><td>'+esc(p.subreddit||"—")+'</td><td class="num">'+fmt(num(p.views))+'</td><td class="num">'+fmt(num(p.upvotes))+'</td></tr>'; });
       el.innerHTML=t+'</tbody></table></div>';
     })();
@@ -387,17 +402,18 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
           if(sub && p.subreddit!==sub) return false;
           if(st && p.status!==st) return false;
           if(ty && p.type!==ty) return false;
-          if(q && hay(p,["title","subreddit","topic","type","status","author","notes","utm_campaign"]).indexOf(q)<0) return false;
+          if(q && hay(p,["title","subreddit","topic","type","status","author","notes","utm_campaign","notion_sno"]).indexOf(q)<0) return false;
           return true;
         });
       },
       cols:[
+        {key:"notion_sno", label:"S.No", num:true, sortVal:function(p){ return num(p.notion_sno); }, render:function(p){ return p.notion_sno==null ? '<span class="muted">—</span>' : esc(p.notion_sno); }},
         {key:"date", label:"Date", render:function(p){ return fmtDate(p.date)+(p.time_ist?'<div class="muted" style="font-size:11.5px">'+esc(p.time_ist)+'</div>':""); }},
         {key:"title", label:"Title", cls:"title", render:function(p){ return link(p.url, p.title||"(untitled)")+(p.notes?'<div class="muted" style="font-size:12px;font-weight:400">'+esc(p.notes)+'</div>':""); }},
         {key:"subreddit", label:"Subreddit", render:function(p){ return esc(p.subreddit||"—"); }},
         {key:"type", label:"Type / topic", render:function(p){ return esc(p.type||"—")+(p.topic?'<div class="muted" style="font-size:12px">'+esc(p.topic)+'</div>':""); }},
         {key:"status", label:"Status", render:function(p){ return pill(p.status); }},
-        {key:"views", label:"Views", num:true, sortVal:function(p){return num(p.views);}, render:function(p){ return fmt(num(p.views)); }},
+        {key:"views", label:"Impressions", num:true, sortVal:function(p){return num(p.views);}, render:function(p){ return fmt(num(p.views)); }},
         {key:"upvotes", label:"Upvotes", num:true, sortVal:function(p){return num(p.upvotes);}, render:function(p){ return fmt(num(p.upvotes)); }},
         {key:"comments", label:"Comments", num:true, sortVal:function(p){return num(p.comments);}, render:function(p){ return fmt(num(p.comments)); }},
         {key:"clicks", label:"Clicks", num:true, sortVal:function(p){return num(p.clicks);}, render:function(p){ return fmt(num(p.clicks))+(p.utm_campaign?'<div class="muted" style="font-size:11.5px">'+esc(p.utm_campaign)+'</div>':""); }}
@@ -409,12 +425,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
 
     // ---------- Analytics ----------
     document.getElementById("anKpis").innerHTML =
-      kpi("Views / impressions", fmt(totalViews), totalViews==null?awaitingHint:"Total", "") +
-      kpi("Upvotes", fmt(totalUp), totalUp==null?awaitingHint:"Total", "o") +
-      kpi("Comments", fmt(totalComments), totalComments==null?awaitingHint:"Total", "t") +
+      kpi("Impressions", fmt(totalViews), totalViews==null?awaitingHint:(posts.filter(function(p){return num(p.views)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.views)!=null;}).length+" of "+posts.length+" posts" : "Total"), "") +
+      kpi("Upvotes", fmt(totalUp), totalUp==null?awaitingHint:(posts.filter(function(p){return num(p.upvotes)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.upvotes)!=null;}).length+" of "+posts.length+" posts" : "Total"), "o") +
+      kpi("Comments", fmt(totalComments), totalComments==null?awaitingHint:(posts.filter(function(p){return num(p.comments)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.comments)!=null;}).length+" of "+posts.length+" posts" : "Total"), "t") +
       kpi("Clicks", fmt(totalClicks), totalClicks==null?awaitingHint:"Outbound / UTM clicks", "y") +
-      kpi("Click-through rate", fmtPct(pct(totalClicks||0, totalViews)), (totalViews&&totalClicks!=null)? "clicks / views" : awaitingHint, "p") +
-      kpi("Engagement rate", fmtPct(pct((totalUp||0)+(totalComments||0), totalViews)), (totalViews&&(totalUp!=null||totalComments!=null))? "(upvotes + comments) / views" : awaitingHint, "g");
+      kpi("Click-through rate", totalClicks==null? "—" : fmtPct(pct(totalClicks, totalViews)), (totalViews&&totalClicks!=null)? "clicks / impressions" : awaitingHint, "p") +
+      kpi("Engagement rate", fmtPct(engRate), engRate!=null? "(upvotes + comments) / impressions, "+engN+" posts with all three" : awaitingHint, "g");
 
     (function(){
       var el=document.getElementById("subBreakdown");
@@ -427,18 +443,24 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
 
     (function(){
       var el=document.getElementById("engSummary");
-      var live = posts.filter(function(p){return p.status==="Live";}).length;
-      var avgUp = posts.length && totalUp!=null ? (totalUp/posts.length) : null;
-      var avgC = posts.length && totalComments!=null ? (totalComments/posts.length) : null;
+      var live = posts.filter(function(p){return p.status==="Live" || p.status==="Posted";}).length;
+      function withVal(k){ return posts.filter(function(p){ return num(p[k])!=null; }).length; }
+      var nUp = withVal("upvotes"), nC = withVal("comments"), nV = withVal("views");
+      var avgUp = nUp && totalUp!=null ? (totalUp/nUp) : null;
+      var avgC = nC && totalComments!=null ? (totalComments/nC) : null;
+      var avgV = nV && totalViews!=null ? (totalViews/nV) : null;
+      function cov(n){ return posts.length && n<posts.length ? ' <span class="muted" style="font-weight:400">('+n+' of '+posts.length+' posts recorded)</span>' : ''; }
       var signups = sum(daily,"signups");
       if(!posts.length && !daily.length){ el.innerHTML = empty("No engagement data yet", "Averages per post, live post count and signups will be summarised here."); return; }
       el.innerHTML = '<div class="kv">'+
         '<div>Posts tracked</div><div>'+posts.length+'</div>'+
-        '<div>Live posts</div><div>'+live+'</div>'+
+        '<div>Posted / live posts</div><div>'+live+'</div>'+
         '<div>Subreddits</div><div>'+uniq(posts.map(function(p){return p.subreddit;})).length+'</div>'+
-        '<div>Avg upvotes / post</div><div>'+(avgUp==null?"—":avgUp.toFixed(1))+'</div>'+
-        '<div>Avg comments / post</div><div>'+(avgC==null?"—":avgC.toFixed(1))+'</div>'+
-        '<div>Days of analytics</div><div>'+daily.length+'</div>'+
+        '<div>Total impressions</div><div>'+fmt(totalViews)+cov(nV)+'</div>'+
+        '<div>Avg impressions / post</div><div>'+(avgV==null?"—":fmt(Math.round(avgV)))+'</div>'+
+        '<div>Avg upvotes / post</div><div>'+(avgUp==null?"—":avgUp.toFixed(1))+cov(nUp)+'</div>'+
+        '<div>Avg comments / post</div><div>'+(avgC==null?"—":avgC.toFixed(1))+cov(nC)+'</div>'+
+        '<div>Post dates tracked</div><div>'+uniq(posts.map(function(p){return p.date;})).length+'</div>'+
         '<div>Signups attributed</div><div>'+fmt(signups)+'</div>'+
         '</div>';
     })();

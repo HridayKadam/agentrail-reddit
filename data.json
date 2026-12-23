@@ -3,24 +3,48 @@
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-23T11:25:00+05:30",
-    "last_updated_label": "11:25 AM IST, Dec 23, 2026",
+    "last_updated": "2026-12-23T15:45:00+05:30",
+    "last_updated_label": "3:45 PM IST, Dec 23, 2026",
     "timezone": "Asia/Calcutta (IST)",
-    "data_status": "awaiting_data",
-    "data_status_note": "No AgentRail Reddit posts, analytics or qualified leads have been shared yet. Sections fill in as daily drops are added.",
+    "data_status": "active",
+    "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. The Notion doc has no qualified-leads, UTM or referral data, so those sections stay awaiting data.",
     "sources_checked": [
       "Box files (/workspace, /home/box, agent store): client context only (Redlify Reddit client, EF S26, Product Hunt launch Dec 19, 2026). No Reddit posts, analytics or leads.",
       "Slack (FOMO workspace and Phonefarm Reddit workspace): no AgentRail messages.",
       "Gmail: only two Nov 2026 meeting invites with the AgentRail team. No posts, analytics or leads.",
-      "Web / Reddit search: only an unrelated same-name project (a Cloudflare Worker posted to r/coolgithubprojects on Jun 4, 2026), which is excluded."
+      "Web / Reddit search: only an unrelated same-name project (a Cloudflare Worker posted to r/coolgithubprojects on Jun 4, 2026), which is excluded.",
+      "Notion 'Agentrail Reddit post tracker' (https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3): 6 posts (S.No 2-7) with subreddit, date, link, status, impressions, upvotes, comments. No leads, UTM or referral data."
     ],
     "update_log": [
       {
         "date": "2026-12-23",
         "time_ist": "11:25 AM IST",
         "summary": "Dashboard created. Awaiting first daily drop of Reddit posts and analytics."
+      },
+      {
+        "date": "2026-12-23",
+        "time_ist": "3:45 PM IST",
+        "summary": "Notion sync: added 6 Reddit posts (Dec 13-22) from the 'Agentrail Reddit post tracker' with impressions, upvotes, comments, links and status. No qualified leads in the Notion doc."
       }
-    ]
+    ],
+    "notion_source": {
+      "title": "Agentrail Reddit post tracker",
+      "url": "https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3",
+      "type": "database (table view)",
+      "rows": 6,
+      "columns": [
+        "S.No",
+        "Title",
+        "Subreddit",
+        "Date",
+        "Impressions",
+        "Upvotes",
+        "Comments",
+        "Post Link",
+        "Status"
+      ],
+      "note": "Lives in another Notion workspace (public share link), so it is read from the public page rather than through Hriday's Notion connection. S.No 1 is listed in the view order but is deleted or not accessible, so it is not included."
+    }
   },
   "client": {
     "name": "AgentRail",
@@ -46,10 +70,11 @@
   "statuses": {
     "post": [
       "Draft",
-      "Scheduled",
-      "Live",
+      "Final draft",
+      "Needs check",
+      "Posted",
       "Removed",
-      "Locked"
+      "Skipped"
     ],
     "lead": [
       "Identified",
@@ -60,11 +85,182 @@
       "Not Interested"
     ]
   },
-  "posts": [],
+  "posts": [
+    {
+      "id": "p2",
+      "notion_sno": 2,
+      "date": "2026-12-13",
+      "title": "everyone is blocking bot signups right now, how are you telling a real user's coding agent apart from junk traffic?",
+      "subreddit": "r/ai_agents",
+      "url": "https://www.reddit.com/r/AI_Agents/s/x9aroxLSGh",
+      "type": "Post",
+      "status": "Posted",
+      "views": 3100,
+      "impressions": 3100,
+      "upvotes": 17,
+      "comments": 24,
+      "clicks": null,
+      "notes": ""
+    },
+    {
+      "id": "p3",
+      "notion_sno": 3,
+      "date": "2026-12-18",
+      "title": "Claude is so good at guessing what you meant that it's been hiding how bad my MCP server is",
+      "subreddit": "r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/s/QBcCopaFB6",
+      "type": "Post",
+      "status": "Posted",
+      "views": 20000,
+      "impressions": 20000,
+      "upvotes": 13,
+      "comments": 16,
+      "clicks": null,
+      "notes": ""
+    },
+    {
+      "id": "p4",
+      "notion_sno": 4,
+      "date": "2026-12-19",
+      "title": "my own tool's captcha just blocked my paying customer's agent and i'm kinda embarrassed",
+      "subreddit": "r/chatGPT",
+      "url": "https://www.reddit.com/r/ChatGPT/s/8KvVyVJxJh",
+      "type": "Post",
+      "status": "Posted",
+      "views": 1700,
+      "impressions": 1700,
+      "upvotes": 8,
+      "comments": null,
+      "clicks": null,
+      "notes": "Not recorded in Notion: comments"
+    },
+    {
+      "id": "p5",
+      "notion_sno": 5,
+      "date": "2026-12-20",
+      "title": "my agent spent 4k tokens failing silently on my own api and every log said 200 ok",
+      "subreddit": "r/claudecode",
+      "url": "https://www.reddit.com/r/ClaudeCode/s/cqF2wSMwKy",
+      "type": "Post",
+      "status": "Posted",
+      "views": 2200,
+      "impressions": 2200,
+      "upvotes": 4,
+      "comments": 9,
+      "clicks": null,
+      "notes": ""
+    },
+    {
+      "id": "p6",
+      "notion_sno": 6,
+      "date": "2026-12-21",
+      "title": "i wrote a day in the life of an ai agent trying to buy software, and the company never finds out it existed",
+      "subreddit": "r/ArtificialInteligence",
+      "url": "https://www.reddit.com/r/ArtificialInteligence/s/EuSoz4Np7t",
+      "type": "Post",
+      "status": "Posted",
+      "views": 6000,
+      "impressions": 6000,
+      "upvotes": null,
+      "comments": null,
+      "clicks": null,
+      "notes": "Not recorded in Notion: upvotes, comments"
+    },
+    {
+      "id": "p7",
+      "notion_sno": 7,
+      "date": "2026-12-22",
+      "title": "We ran claude code blind through 42 database quickstarts (nearly 14k attempts). Only 12.8% finished ,mostly stopped by captchas, rejected emails, and missing .md docs",
+      "subreddit": "r/claudecode",
+      "url": "https://www.reddit.com/r/ClaudeCode/s/NbjCwA9QYT",
+      "type": "Post",
+      "status": "Posted",
+      "views": null,
+      "impressions": null,
+      "upvotes": null,
+      "comments": null,
+      "clicks": null,
+      "notes": "Not recorded in Notion: impressions, upvotes, comments"
+    }
+  ],
   "analytics": {
-    "daily": [],
+    "daily": [
+      {
+        "date": "2026-12-13",
+        "views": 3100,
+        "upvotes": 17,
+        "comments": 24,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p2"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-18",
+        "views": 20000,
+        "upvotes": 13,
+        "comments": 16,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p3"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-19",
+        "views": 1700,
+        "upvotes": 8,
+        "comments": null,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p4"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-20",
+        "views": 2200,
+        "upvotes": 4,
+        "comments": 9,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p5"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-21",
+        "views": 6000,
+        "upvotes": null,
+        "comments": null,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p6"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-22",
+        "views": null,
+        "upvotes": null,
+        "comments": null,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p7"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      }
+    ],
     "utm": [],
-    "referrals": []
+    "referrals": [],
+    "daily_basis": "Derived from the Notion tracker: each day's row holds the impressions, upvotes and comments of the post(s) dated that day. It is not a separate day-by-day analytics export."
   },
   "leads": []
 }
