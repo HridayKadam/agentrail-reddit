@@ -27,8 +27,7 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.2px}
 .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted)}
 .badge b{color:var(--text);font-weight:600}
 .badge.warn{border-color:#5a4520;color:var(--yellow)}
-.client-strip{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
-.client-strip b{color:var(--text);font-weight:600}
+
 nav.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
 nav.tabs button{background:none;border:none;color:var(--muted);padding:11px 14px;font:inherit;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav.tabs button.active{color:var(--text);border-bottom-color:var(--accent)}
@@ -117,8 +116,6 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
   </header>
 
   <div id="loadError" class="err" hidden>Could not load dashboard data. Make sure <code>data.js</code> is in the same folder as <code>index.html</code>.</div>
-
-  <div class="client-strip" id="clientStrip"></div>
 
   <nav class="tabs" id="tabs">
     <button data-tab="overview" class="active">Overview</button>
@@ -231,14 +228,6 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
     var awaiting = posts.length===0 && leads.length===0 && daily.length===0;
     if(awaiting) document.getElementById("statusBadge").hidden=false;
 
-    var c = data.client || {};
-    var contacts = (c.contacts||[]).map(function(x){ return esc(x.name)+" ("+esc(x.role)+(x.x?", "+esc(x.x):"")+")"; }).join(" · ");
-    document.getElementById("clientStrip").innerHTML =
-      '<span>Client: <b>'+link(c.client_site||meta.client_site, c.name||meta.client||"AgentRail")+'</b></span>'+
-      (c.batch?'<span>Batch: <b>'+esc(c.batch)+'</b></span>':'')+
-      (c.x_handle?'<span>X: <b>'+esc(c.x_handle)+'</b></span>':'')+
-      (contacts?'<span>Team: <b>'+contacts+'</b></span>':'')+
-      (c.launch_note?'<span><b>'+link(c.launch_post, c.launch_note)+'</b></span>':'');
     document.getElementById("footer").textContent = "AgentRail Reddit · data from data.json / data.js · all times IST";
 
     // Derived metrics
