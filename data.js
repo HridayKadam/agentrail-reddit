@@ -4,8 +4,8 @@ window.AGENTRAIL_DATA = {
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-23T15:45:00+05:30",
-    "last_updated_label": "3:45 PM IST, Dec 23, 2026",
+    "last_updated": "2026-12-24T10:16:47+05:30",
+    "last_updated_label": "10:16 AM IST, Dec 24, 2026",
     "timezone": "Asia/Calcutta (IST)",
     "data_status": "active",
     "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. The Notion doc has no qualified-leads, UTM or referral data, so those sections stay awaiting data.",
@@ -26,6 +26,11 @@ window.AGENTRAIL_DATA = {
         "date": "2026-12-23",
         "time_ist": "3:45 PM IST",
         "summary": "Notion sync: added 6 Reddit posts (Dec 13-22) from the 'Agentrail Reddit post tracker' with impressions, upvotes, comments, links and status. No qualified leads in the Notion doc."
+      },
+      {
+        "date": "2026-12-24",
+        "time_ist": "10:16 AM IST",
+        "summary": "Notion sync: recorded 2,000 impressions for S.No 7 (Dec 22, r/claudecode). No other post changes, and no qualified leads in the Notion doc."
       }
     ],
     "notion_source": {
@@ -176,12 +181,12 @@ window.AGENTRAIL_DATA = {
       "url": "https://www.reddit.com/r/ClaudeCode/s/NbjCwA9QYT",
       "type": "Post",
       "status": "Posted",
-      "views": null,
-      "impressions": null,
+      "views": 2000,
+      "impressions": 2000,
       "upvotes": null,
       "comments": null,
       "clicks": null,
-      "notes": "Not recorded in Notion: impressions, upvotes, comments"
+      "notes": "Not recorded in Notion: upvotes, comments"
     }
   ],
   "analytics": {
@@ -248,7 +253,7 @@ window.AGENTRAIL_DATA = {
       },
       {
         "date": "2026-12-22",
-        "views": null,
+        "views": 2000,
         "upvotes": null,
         "comments": null,
         "clicks": null,
