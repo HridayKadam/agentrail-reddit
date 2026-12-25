@@ -4,8 +4,8 @@ window.AGENTRAIL_DATA = {
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-24T10:16:47+05:30",
-    "last_updated_label": "10:16 AM IST, Dec 24, 2026",
+    "last_updated": "2026-12-25T10:12:02+05:30",
+    "last_updated_label": "10:12 AM IST, Dec 25, 2026",
     "timezone": "Asia/Calcutta (IST)",
     "data_status": "active",
     "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. The Notion doc has no qualified-leads, UTM or referral data, so those sections stay awaiting data.",
@@ -14,7 +14,7 @@ window.AGENTRAIL_DATA = {
       "Slack (FOMO workspace and Phonefarm Reddit workspace): no AgentRail messages.",
       "Gmail: only two Nov 2026 meeting invites with the AgentRail team. No posts, analytics or leads.",
       "Web / Reddit search: only an unrelated same-name project (a Cloudflare Worker posted to r/coolgithubprojects on Jun 4, 2026), which is excluded.",
-      "Notion 'Agentrail Reddit post tracker' (https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3): 6 posts (S.No 2-7) with subreddit, date, link, status, impressions, upvotes, comments. No leads, UTM or referral data."
+      "Notion 'Agentrail Reddit post tracker' (https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3): 7 posts (S.No 2-8) with subreddit, date, link, status, impressions, upvotes, comments. No leads, UTM or referral data."
     ],
     "update_log": [
       {
@@ -31,13 +31,18 @@ window.AGENTRAIL_DATA = {
         "date": "2026-12-24",
         "time_ist": "10:16 AM IST",
         "summary": "Notion sync: recorded 2,000 impressions for S.No 7 (Dec 22, r/claudecode). No other post changes, and no qualified leads in the Notion doc."
+      },
+      {
+        "date": "2026-12-25",
+        "time_ist": "10:12 AM IST",
+        "summary": "Notion sync: added S.No 8 (Dec 24, r/automation, Posted). Impressions, upvotes and comments are blank in Notion. No other post changes, and no qualified leads in the Notion doc."
       }
     ],
     "notion_source": {
       "title": "Agentrail Reddit post tracker",
       "url": "https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3",
       "type": "database (table view)",
-      "rows": 6,
+      "rows": 7,
       "columns": [
         "S.No",
         "Title",
@@ -187,6 +192,22 @@ window.AGENTRAIL_DATA = {
       "comments": null,
       "clicks": null,
       "notes": "Not recorded in Notion: upvotes, comments"
+    },
+    {
+      "id": "p8",
+      "notion_sno": 8,
+      "date": "2026-12-24",
+      "title": "when an ai automation breaks in prod, do you actually catch it before your client does?",
+      "subreddit": "r/automation",
+      "url": "https://www.reddit.com/r/automation/s/fPHxkJhxtA",
+      "type": "Post",
+      "status": "Posted",
+      "views": null,
+      "impressions": null,
+      "upvotes": null,
+      "comments": null,
+      "clicks": null,
+      "notes": "Not recorded in Notion: impressions, upvotes, comments"
     }
   ],
   "analytics": {
@@ -260,6 +281,18 @@ window.AGENTRAIL_DATA = {
         "signups": null,
         "post_ids": [
           "p7"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-24",
+        "views": null,
+        "upvotes": null,
+        "comments": null,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p8"
         ],
         "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
       }
