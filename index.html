@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AgentRail Reddit Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -95,6 +95,87 @@ td.title{min-width:240px;font-weight:500}
 .kv div:nth-child(odd){color:var(--muted)}
 .kv div:nth-child(even){font-weight:600;font-variant-numeric:tabular-nums}
 .err{background:#1a1a1a;border:1px solid #444444;color:#d4d4d4;padding:12px 16px;border-radius:12px;margin-bottom:16px}
+
+/* ---------- Mobile & proof ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+img{max-width:100%}
+.lead-cards{display:flex;flex-direction:column;gap:14px}
+.lead-card{border:1px solid var(--line);background:#0c0c0c;border-radius:12px;padding:16px}
+.lead-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lead-handle{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.lead-profile{color:var(--muted);font-size:13px;margin-top:3px}
+.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-top:14px}
+.lead-grid .k{color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.35px;text-transform:uppercase}
+.lead-grid .v{margin-top:3px;line-height:1.45;overflow-wrap:anywhere}
+.lead-grid .wide{grid-column:1 / -1}
+.proof{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.proof-h{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.35px;text-transform:uppercase;margin-bottom:10px}
+.proof-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
+.proof-btn{display:flex;flex-direction:column;width:100%;padding:0;margin:0;border:1px solid #333333;background:#050505;border-radius:12px;overflow:hidden;cursor:pointer;color:var(--text);font:inherit;text-align:left}
+.proof-btn:hover,.proof-btn:focus-visible{border-color:#8a8a8a;outline:none}
+.proof-btn img{display:block;width:100%;height:340px;object-fit:contain;object-position:top center;background:#050505}
+.proof-btn .cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;min-height:44px;border-top:1px solid var(--line);font-size:12.5px;color:#d4d4d4;background:#141414}
+.proof-btn .cap small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.lightbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.lightbox[hidden]{display:none}
+.lb-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.96)}
+.lb-dialog{position:relative;z-index:1;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;background:#111111;border:1px solid #333333;border-radius:14px;overflow:hidden}
+.lb-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.lb-bar button{min-width:44px;min-height:44px;border:1px solid #3a3a3a;background:#1a1a1a;color:#e5e5e5;border-radius:10px;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.lb-bar button:hover,.lb-bar button:focus-visible{border-color:#8a8a8a;outline:none}
+.lb-title{flex:1;min-width:0;font-size:13px;color:#e5e5e5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-count{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;padding:0 4px}
+.lb-stage{flex:1;min-height:0;overflow:auto;background:#000000;display:flex;justify-content:center}
+.lb-stage img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain}
+.lb-cap{padding:10px 14px;border-top:1px solid var(--line);color:#d4d4d4;font-size:13px}
+body.lb-open{overflow:hidden}
+
+@media (max-width:760px){
+  .wrap{padding:16px 12px 40px}
+  header.top{gap:10px;margin-bottom:12px}
+  h1{font-size:18px;line-height:1.25}
+  .logo{width:40px;height:40px;font-size:18px}
+  nav.tabs{flex-wrap:wrap;overflow:visible;gap:2px 0;margin-bottom:14px}
+  nav.tabs button{min-height:44px;padding:10px 11px;font-size:13.5px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .kpi{padding:12px 12px 12px 14px;min-width:0}
+  .kpi .label{font-size:12px;line-height:1.3}
+  .kpi .value{font-size:24px;margin-top:4px}
+  .kpi .hint{font-size:11.5px;line-height:1.35}
+  .card{padding:14px 12px;margin-bottom:12px}
+  .card h2{flex-wrap:wrap;font-size:15px}
+  .chart-box{height:230px}
+  .toolbar{gap:8px}
+  .toolbar input[type=search], .toolbar select{min-height:44px;font-size:16px;min-width:0}
+  .toolbar input[type=search]{flex:1 1 100%;min-width:0}
+  .toolbar select{flex:1 1 100%;width:100%}
+  .toolbar .count{margin-left:0;width:100%}
+  .seg button{min-height:44px;padding:8px 14px}
+  .fstep{min-height:44px}
+  .bars .row{grid-template-columns:minmax(0,92px) 1fr 52px;gap:8px;font-size:12.5px}
+  .table-wrap{overflow:visible;border:0;border-radius:0}
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}
+  .table-wrap thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .table-wrap tbody tr{background:#0c0c0c;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+  .table-wrap tbody tr:hover{background:#0c0c0c}
+  .table-wrap td{display:block;position:relative;border:0;padding:7px 0 7px 112px;text-align:left;min-height:32px}
+  .table-wrap td:before{content:attr(data-label);position:absolute;left:0;top:8px;width:104px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;line-height:1.3}
+  .table-wrap td.num,.table-wrap th.num{text-align:left}
+  .table-wrap td.title{min-width:0;font-weight:500}
+  .table-wrap td[colspan]{display:block}
+  .table-wrap td[colspan]:before{content:none}
+  .lead-card{padding:14px 12px}
+  .lead-grid{grid-template-columns:1fr;gap:10px}
+  .proof-strip{max-width:none;gap:8px}
+  .proof-btn img{height:250px}
+  .lightbox{padding:8px}
+  .lb-stage img{max-height:calc(100dvh - 140px)}
+}
+@media (max-width:380px){
+  nav.tabs button{padding:10px 8px;font-size:13px}
+  .proof-btn img{height:220px}
+  .proof-btn .cap{flex-direction:column;align-items:flex-start;gap:2px}
+}
 </style>
 </head>
 <body>
@@ -183,6 +264,20 @@ td.title{min-width:240px;font-weight:500}
 
 </div>
 
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lbCap">
+    <div class="lb-bar">
+      <button type="button" class="lb-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
+      <button type="button" class="lb-next" id="lbNext" aria-label="Next screenshot">›</button>
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-count" id="lbCount"></div>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+    </div>
+    <div class="lb-stage"><img id="lbImg" alt=""></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
 <script>
 (function(){
   "use strict";
@@ -224,7 +319,7 @@ td.title{min-width:240px;font-weight:500}
     // Derived metrics
     var qualified = leads.filter(function(l){ return l.qualified !== false; });
     var reachedStatuses = ["Reached Out","Replied","Call Booked","Closed","Not Interested"];
-    var reached = qualified.filter(function(l){ return l.reached_out_date || reachedStatuses.indexOf(l.status)>=0; });
+    var reached = qualified.filter(function(l){ if(l.reached_out_date) return true; if(l.direction==="inbound") return false; return reachedStatuses.indexOf(l.status)>=0; });
     var replied = qualified.filter(function(l){ return ["Replied","Call Booked","Closed"].indexOf(l.status)>=0; });
     var booked = qualified.filter(function(l){ return ["Call Booked","Closed"].indexOf(l.status)>=0; });
     var closed = qualified.filter(function(l){ return l.status==="Closed"; });
@@ -237,6 +332,16 @@ td.title{min-width:240px;font-weight:500}
     var engRate = engN ? pct(engPosts.reduce(function(t,p){return t+p.upvotes+p.comments;},0), engPosts.reduce(function(t,p){return t+p.views;},0)) : (daily.length && totalViews ? pct((totalUp||0)+(totalComments||0), totalViews) : null);
     var totalClicks = daily.length && sum(daily,"clicks")!=null ? sum(daily,"clicks") : (posts.length ? sum(posts,"clicks") : sum(utm,"clicks"));
 
+
+    function reachedHint(){
+      var inbound = qualified.filter(function(l){ return l.direction==="inbound" && !l.reached_out_date; }).length;
+      var base = "of "+qualified.length+" qualified lead"+(qualified.length===1?"":"s");
+      return inbound ? base+" · "+inbound+" inbound" : base;
+    }
+    function replyHint(){
+      if(!reached.length) return replied.length+" replied"+(qualified.length? " · "+qualified.length+" qualified" : "");
+      return replied.length+" replied of "+reached.length+" reached";
+    }
     // KPI cards
     function kpi(label, value, hint, cls){ return '<div class="kpi '+(cls||'')+'"><div class="label">'+esc(label)+'</div><div class="value">'+value+'</div><div class="hint">'+esc(hint||"")+'</div></div>'; }
     var awaitingHint = "Awaiting data";
@@ -245,9 +350,9 @@ td.title{min-width:240px;font-weight:500}
       kpi("Total impressions", fmt(totalViews), totalViews==null? awaitingHint : (posts.filter(function(p){return num(p.views)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.views)!=null;}).length+" of "+posts.length+" posts" : "Across all posts"), "") +
       kpi("Upvotes", fmt(totalUp), totalUp==null? awaitingHint : (posts.filter(function(p){return num(p.upvotes)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.upvotes)!=null;}).length+" of "+posts.length+" posts" : "Total upvotes"), "g") +
       kpi("Comments", fmt(totalComments), totalComments==null? awaitingHint : (posts.filter(function(p){return num(p.comments)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.comments)!=null;}).length+" of "+posts.length+" posts" : "Total comments"), "t") +
-      kpi("Qualified leads reached out", leads.length? reached.length : "0", leads.length? "of "+qualified.length+" qualified leads" : awaitingHint, "p") +
-      kpi("Reply rate", leads.length? fmtPct(pct(replied.length, reached.length)) : "—", leads.length? replied.length+" replied of "+reached.length+" reached" : awaitingHint, "y") +
-      kpi("Conversion rate", leads.length? fmtPct(pct(closed.length, reached.length)) : "—", leads.length? closed.length+" closed of "+reached.length+" reached" : awaitingHint, "g");
+      kpi("Qualified leads reached out", leads.length? reached.length : "0", leads.length? reachedHint() : awaitingHint, "p") +
+      kpi("Reply rate", leads.length? fmtPct(pct(replied.length, reached.length)) : "—", leads.length? replyHint() : awaitingHint, "y") +
+      kpi("Conversion rate", leads.length? fmtPct(pct(closed.length, reached.length)) : "—", leads.length? (reached.length? closed.length+" closed of "+reached.length+" reached" : "No outbound outreach recorded") : awaitingHint, "g");
 
     var charts = {};
 
@@ -286,7 +391,7 @@ td.title{min-width:240px;font-weight:500}
       if(!window.Chart){
         // Graceful fallback: table view
         var t='<div class="table-wrap"><table><thead><tr><th class="nosort">'+(gran==="week"?"Week of":"Date")+'</th><th class="nosort num">Views</th><th class="nosort num">Upvotes</th><th class="nosort num">Comments</th><th class="nosort num">Clicks</th></tr></thead><tbody>';
-        rows.forEach(function(r){ t+='<tr><td>'+fmtDate(r.date)+'</td><td class="num">'+fmt(num(r.views))+'</td><td class="num">'+fmt(num(r.upvotes))+'</td><td class="num">'+fmt(num(r.comments))+'</td><td class="num">'+fmt(num(r.clicks))+'</td></tr>'; });
+        rows.forEach(function(r){ t+='<tr><td data-label="'+(gran==="week"?"Week of":"Date")+'">'+fmtDate(r.date)+'</td><td class="num" data-label="Views">'+fmt(num(r.views))+'</td><td class="num" data-label="Upvotes">'+fmt(num(r.upvotes))+'</td><td class="num" data-label="Comments">'+fmt(num(r.comments))+'</td><td class="num" data-label="Clicks">'+fmt(num(r.clicks))+'</td></tr>'; });
         el.innerHTML = t+'</tbody></table></div>';
         return;
       }
@@ -296,7 +401,7 @@ td.title{min-width:240px;font-weight:500}
       charts[canvasId] = new Chart(document.getElementById(canvasId), {
         data:{ labels:labels, datasets:[ ds(trendFromPosts?"Impressions":"Views","views","#e5e5e5"), ds("Upvotes","upvotes","#a3a3a3","bar"), ds("Comments","comments","#737373","bar"), ds("Clicks","clicks","#525252") ] },
         options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
-          plugins:{ legend:{ labels:{ color:"#b5b5b5", boxWidth:12 } } },
+          plugins:{ legend:{ labels:{ color:"#b5b5b5", boxWidth: window.innerWidth<760?8:12, font:{size: window.innerWidth<760?10:12}, padding: window.innerWidth<760?8:10 } } },
           scales:{ x:{ ticks:{ color:"#8a8a8a" }, grid:{ color:"#1f1f1f" } }, y:{ beginAtZero:true, ticks:{ color:"#8a8a8a" }, grid:{ color:"#1f1f1f" } } } }
       });
     }
@@ -327,7 +432,7 @@ td.title{min-width:240px;font-weight:500}
       if(!posts.length){ el.innerHTML = empty("No posts yet", "Top performing Reddit posts will be ranked here."); return; }
       var top = posts.slice().sort(function(a,b){ return (num(b.views)||0)-(num(a.views)||0) || (num(b.upvotes)||0)-(num(a.upvotes)||0); }).slice(0,5);
       var t='<div class="table-wrap"><table><thead><tr><th class="nosort">Post</th><th class="nosort">Subreddit</th><th class="nosort num">Impressions</th><th class="nosort num">Upvotes</th></tr></thead><tbody>';
-      top.forEach(function(p){ t+='<tr><td class="title">'+link(p.url,p.title)+'</td><td>'+esc(p.subreddit||"—")+'</td><td class="num">'+fmt(num(p.views))+'</td><td class="num">'+fmt(num(p.upvotes))+'</td></tr>'; });
+      top.forEach(function(p){ t+='<tr><td class="title" data-label="Post">'+link(p.url,p.title)+'</td><td data-label="Subreddit">'+esc(p.subreddit||"—")+'</td><td class="num" data-label="Impressions">'+fmt(num(p.views))+'</td><td class="num" data-label="Upvotes">'+fmt(num(p.upvotes))+'</td></tr>'; });
       el.innerHTML=t+'</tbody></table></div>';
     })();
 
@@ -353,8 +458,8 @@ td.title{min-width:240px;font-weight:500}
           var arrow = state.key===c.key ? '<span class="arrow">'+(state.dir>0?"▲":"▼")+'</span>' : '';
           return '<th data-k="'+esc(c.key)+'" class="'+(c.num?"num ":"")+(c.nosort?"nosort":"")+'">'+esc(c.label)+arrow+'</th>';
         }).join("")+'</tr></thead><tbody>';
-        if(!rows.length) h+='<tr><td colspan="'+opts.cols.length+'" class="muted" style="text-align:center;padding:22px">No rows match the current filters.</td></tr>';
-        rows.forEach(function(r){ h+='<tr>'+opts.cols.map(function(c){ return '<td class="'+(c.num?"num ":"")+(c.cls||"")+'">'+c.render(r)+'</td>'; }).join("")+'</tr>'; });
+        if(!rows.length) h+='<tr><td colspan="'+opts.cols.length+'" data-label="" class="muted" style="text-align:center;padding:22px">No rows match the current filters.</td></tr>';
+        rows.forEach(function(r){ h+='<tr>'+opts.cols.map(function(c){ return '<td data-label="'+esc(c.label)+'" class="'+(c.num?"num ":"")+(c.cls||"")+'">'+c.render(r)+'</td>'; }).join("")+'</tr>'; });
         el.innerHTML = h+'</tbody></table></div>';
         el.querySelectorAll("th:not(.nosort)").forEach(function(th){
           th.addEventListener("click", function(){ var k=th.dataset.k; if(state.key===k) state.dir=-state.dir; else { state.key=k; state.dir = opts.cols.filter(function(c){return c.key===k;})[0].num ? -1 : 1; } render(); });
@@ -443,7 +548,7 @@ td.title{min-width:240px;font-weight:500}
       var el=document.getElementById(elId);
       if(!rows.length){ el.innerHTML = empty(title, msg); return; }
       var h='<div class="table-wrap"><table><thead><tr>'+cols.map(function(c){return '<th class="nosort'+(c.num?" num":"")+'">'+esc(c.label)+'</th>';}).join("")+'</tr></thead><tbody>';
-      rows.forEach(function(r){ h+='<tr>'+cols.map(function(c){return '<td class="'+(c.num?"num":"")+'">'+c.render(r)+'</td>';}).join("")+'</tr>'; });
+      rows.forEach(function(r){ h+='<tr>'+cols.map(function(c){return '<td data-label="'+esc(c.label)+'" class="'+(c.num?"num":"")+'">'+c.render(r)+'</td>';}).join("")+'</tr>'; });
       el.innerHTML=h+'</tbody></table></div>';
     }
     simpleTable("utmTable", utm, [
@@ -461,9 +566,9 @@ td.title{min-width:240px;font-weight:500}
 
     // ---------- Leads ----------
     document.getElementById("leadKpis").innerHTML =
-      kpi("Qualified leads", leads.length? qualified.length : "0", leads.length? "Total qualified" : awaitingHint, "p") +
-      kpi("Reached out", leads.length? reached.length : "0", leads.length? fmtPct(pct(reached.length, qualified.length))+" of qualified" : awaitingHint, "o") +
-      kpi("Replied", leads.length? replied.length : "0", leads.length? "Reply rate "+fmtPct(pct(replied.length, reached.length)) : awaitingHint, "t") +
+      kpi("Qualified leads", leads.length? qualified.length : "0", leads.length? (qualified.filter(function(l){return l.direction==="inbound";}).length ? qualified.filter(function(l){return l.direction==="inbound";}).length+" inbound" : "Total qualified") : awaitingHint, "p") +
+      kpi("Reached out", leads.length? reached.length : "0", leads.length? (reached.length ? fmtPct(pct(reached.length, qualified.length))+" of qualified" : "No outbound outreach recorded") : awaitingHint, "o") +
+      kpi("Replied", leads.length? replied.length : "0", leads.length? (reached.length ? "Reply rate "+fmtPct(pct(replied.length, reached.length)) : replied.length+" replied") : awaitingHint, "t") +
       kpi("Calls booked", leads.length? booked.length : "0", leads.length? "" : awaitingHint, "y") +
       kpi("Closed", leads.length? closed.length : "0", leads.length? "Conversion "+fmtPct(pct(closed.length, reached.length)) : awaitingHint, "g");
 
@@ -482,33 +587,123 @@ td.title{min-width:240px;font-weight:500}
         f.addEventListener("click", function(){ leadStatusSel.value = (leadStatusSel.value===f.dataset.s) ? "" : f.dataset.s; renderLeads(); renderFunnel(); });
       });
     }
-    var renderLeadsTable = makeTable({
-      target:"leadsTable", total:leads.length, defaultSort:"last_touch",
-      emptyTitle:"No qualified leads yet", emptyMsg:"Qualified leads reached out to, with their source post, channel, status and notes, will be tracked here.",
-      onCount:function(n){ document.getElementById("leadCount").textContent = leads.length ? n+" of "+leads.length+" leads" : ""; },
-      rows:function(){
-        var q=document.getElementById("leadSearch").value.trim().toLowerCase();
-        var st=leadStatusSel.value, sub=document.getElementById("leadSub").value, ch=document.getElementById("leadChannel").value;
-        return leads.filter(function(l){
-          var lsub = l.source_subreddit || (postById[l.source_post_id]||{}).subreddit || "";
-          if(st && l.status!==st) return false;
-          if(sub && lsub!==sub) return false;
-          if(ch && l.channel!==ch) return false;
-          if(q){ var p=postById[l.source_post_id]; var h=hay(l,["handle","name","company","context","source_subreddit","channel","status","notes"])+" "+(p?String(p.title).toLowerCase():""); if(h.indexOf(q)<0) return false; }
-          return true;
-        });
-      },
-      cols:[
-        {key:"handle", label:"Lead", render:function(l){ return '<b>'+esc(l.handle||l.name||"—")+'</b>'+(l.name && l.handle && l.name!==l.handle?'<div class="muted" style="font-size:12px">'+esc(l.name)+'</div>':""); }},
-        {key:"company", label:"Company / context", render:function(l){ return esc(l.company||"—")+(l.context?'<div class="muted" style="font-size:12px">'+esc(l.context)+'</div>':""); }},
-        {key:"source_subreddit", label:"Source", sortVal:function(l){ return l.source_subreddit || (postById[l.source_post_id]||{}).subreddit; }, render:function(l){ var p=postById[l.source_post_id]; var s=l.source_subreddit || (p&&p.subreddit) || "—"; return esc(s)+(p?'<div style="font-size:12px">'+link(p.url, p.title)+'</div>':(l.source_post_id?'<div class="muted" style="font-size:12px">'+esc(l.source_post_id)+'</div>':"")); }},
-        {key:"channel", label:"Channel", render:function(l){ return esc(l.channel||"—"); }},
-        {key:"status", label:"Status", render:function(l){ return pill(l.status); }},
-        {key:"reached_out_date", label:"Reached out", render:function(l){ return fmtDate(l.reached_out_date); }},
-        {key:"last_touch", label:"Last touch", render:function(l){ return fmtDate(l.last_touch); }},
-        {key:"notes", label:"Notes", nosort:true, render:function(l){ return l.notes? esc(l.notes) : '<span class="muted">—</span>'; }}
-      ]
+    function proofList(l){
+      return Array.isArray(l.proof) ? l.proof.filter(function(x){ return x && x.src && !/^https?:\/\//i.test(x.src) && x.src.indexOf("..")<0; }) : [];
+    }
+    function leadMatches(l){
+      var q=document.getElementById("leadSearch").value.trim().toLowerCase();
+      var st=leadStatusSel.value, sub=document.getElementById("leadSub").value, ch=document.getElementById("leadChannel").value;
+      var lsub = l.source_subreddit || (postById[l.source_post_id]||{}).subreddit || "";
+      if(st && l.status!==st) return false;
+      if(sub && lsub!==sub) return false;
+      if(ch && l.channel!==ch) return false;
+      if(q){
+        var p=postById[l.source_post_id];
+        var h=hay(l,["handle","name","profile","company","context","source_subreddit","source_note","channel","status","outcome","notes","handled_by"])+" "+(p?String(p.title).toLowerCase():"");
+        if(h.indexOf(q)<0) return false;
+      }
+      return true;
+    }
+    function field(label, valueHtml, wide){
+      return '<div'+(wide?' class="wide"':'')+'><div class="k">'+esc(label)+'</div><div class="v">'+valueHtml+'</div></div>';
+    }
+    function renderLeadsTable(){
+      var el = document.getElementById("leadsTable");
+      if(!leads.length){
+        document.getElementById("leadCount").textContent = "";
+        el.innerHTML = empty("No qualified leads yet", "Qualified leads reached out to, with their source post, channel, status and notes, will be tracked here.");
+        return;
+      }
+      var rows = leads.filter(leadMatches);
+      document.getElementById("leadCount").textContent = rows.length+" of "+leads.length+" lead"+(leads.length===1?"":"s");
+      if(!rows.length){
+        el.innerHTML = '<div class="empty"><div class="t">No leads match the current filters.</div></div>';
+        return;
+      }
+      el.innerHTML = '<div class="lead-cards">'+rows.map(function(l){
+        var p = postById[l.source_post_id];
+        var source = esc(l.source_subreddit || (p && p.subreddit) || "—");
+        if(p) source += '<div style="font-size:12.5px;margin-top:2px">'+link(p.url, p.title)+'</div>';
+        if(l.source_note) source += '<div class="muted" style="font-size:12.5px;margin-top:2px">'+esc(l.source_note)+'</div>';
+        var channel = esc(l.channel || "—");
+        if(l.handled_by) channel += '<div class="muted" style="font-size:12.5px;margin-top:2px">Replied from '+esc(l.handled_by)+'</div>';
+        var proofs = proofList(l);
+        var proofHtml = "";
+        if(proofs.length){
+          proofHtml = '<div class="proof"><div class="proof-h">Proof · '+proofs.length+' screenshot'+(proofs.length===1?"":"s")+'</div><div class="proof-strip">'+
+            proofs.map(function(pr, i){
+              return '<button type="button" class="proof-btn" data-lead="'+esc(l.id||l.handle||"")+'" data-i="'+i+'" aria-label="Open '+esc(pr.label||"screenshot")+'">'+
+                '<img src="'+esc(pr.src)+'" alt="'+esc((pr.label||"Proof")+" for "+(l.handle||"lead"))+'" loading="lazy">'+
+                '<span class="cap"><span>'+esc(pr.label||"Screenshot")+'</span><small>View</small></span></button>';
+            }).join("")+'</div></div>';
+        }
+        return '<article class="lead-card">'+
+          '<div class="lead-head"><div><div class="lead-handle">'+esc(l.handle||l.name||"—")+'</div>'+
+          (l.profile?'<div class="lead-profile">'+esc(l.profile)+'</div>':"")+'</div>'+pill(l.status)+'</div>'+
+          '<div class="lead-grid">'+
+            field("Date", fmtDate(l.date || l.last_touch))+
+            field("Channel", channel)+
+            field("Source", source, true)+
+            field("Context", l.context ? esc(l.context) : "—", true)+
+            field("Outcome", l.outcome ? esc(l.outcome) : (l.notes ? esc(l.notes) : "—"), true)+
+          '</div>'+proofHtml+'</article>';
+      }).join("")+'</div>';
+      el.querySelectorAll(".proof-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){ openLightbox(btn.dataset.lead, +btn.dataset.i); });
+      });
+    }
+
+    var lbState = { items: [], i: 0, handle: "", opener: null };
+    var lightbox = document.getElementById("lightbox");
+    function showLightboxItem(){
+      var item = lbState.items[lbState.i];
+      if(!item) return;
+      var img = document.getElementById("lbImg");
+      img.src = item.src;
+      img.alt = (item.label || "Proof screenshot") + (lbState.handle ? " for " + lbState.handle : "");
+      document.getElementById("lbTitle").textContent = lbState.handle || "Proof";
+      document.getElementById("lbCap").textContent = item.label || "Screenshot";
+      document.getElementById("lbCount").textContent = (lbState.i+1)+" / "+lbState.items.length;
+      var many = lbState.items.length > 1;
+      document.getElementById("lbPrev").hidden = !many;
+      document.getElementById("lbNext").hidden = !many;
+    }
+    function openLightbox(leadId, index){
+      var lead = leads.filter(function(l){ return String(l.id||l.handle||"")===String(leadId); })[0];
+      if(!lead) return;
+      var items = proofList(lead);
+      if(!items.length) return;
+      lbState.items = items;
+      lbState.i = Math.max(0, Math.min(index||0, items.length-1));
+      lbState.handle = lead.handle || "";
+      lbState.opener = document.activeElement;
+      showLightboxItem();
+      lightbox.hidden = false;
+      document.body.classList.add("lb-open");
+      document.getElementById("lbClose").focus();
+    }
+    function closeLightbox(){
+      if(lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.classList.remove("lb-open");
+      if(lbState.opener && lbState.opener.focus) lbState.opener.focus();
+    }
+    function stepLightbox(dir){
+      if(!lbState.items.length) return;
+      lbState.i = (lbState.i + dir + lbState.items.length) % lbState.items.length;
+      showLightboxItem();
+    }
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", function(){ stepLightbox(-1); });
+    document.getElementById("lbNext").addEventListener("click", function(){ stepLightbox(1); });
+    lightbox.querySelector("[data-lb-close]").addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", function(e){
+      if(lightbox.hidden) return;
+      if(e.key==="Escape"){ e.preventDefault(); closeLightbox(); }
+      else if(e.key==="ArrowLeft"){ e.preventDefault(); stepLightbox(-1); }
+      else if(e.key==="ArrowRight"){ e.preventDefault(); stepLightbox(1); }
     });
+
     function renderLeads(){ renderLeadsTable(); renderFunnel(); }
     ["leadSearch","leadStatus","leadSub","leadChannel"].forEach(function(id){ var e=document.getElementById(id); e.addEventListener("input", renderLeads); e.addEventListener("change", renderLeads); });
     renderLeads();
@@ -520,5 +715,6 @@ td.title{min-width:240px;font-weight:500}
   } else { start(null); }
 })();
 </script>
+
 </body>
 </html>

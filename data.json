@@ -3,11 +3,11 @@
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-25T10:12:02+05:30",
-    "last_updated_label": "10:12 AM IST, Dec 25, 2026",
+    "last_updated": "2026-12-27T15:30:00+05:30",
+    "last_updated_label": "3:30 PM IST, Dec 27, 2026",
     "timezone": "Asia/Calcutta (IST)",
     "data_status": "active",
-    "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. The Notion doc has no qualified-leads, UTM or referral data, so those sections stay awaiting data.",
+    "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. 1 qualified lead (inbound Reddit DM, Dec 27, 2026) added from DM screenshots supplied by Hriday. The Notion doc has no UTM or referral data, so those sections stay awaiting data.",
     "sources_checked": [
       "Box files (/workspace, /home/box, agent store): client context only (Redlify Reddit client, EF S26, Product Hunt launch Dec 19, 2026). No Reddit posts, analytics or leads.",
       "Slack (FOMO workspace and Phonefarm Reddit workspace): no AgentRail messages.",
@@ -35,6 +35,11 @@
         "date": "2026-12-25",
         "time_ist": "10:12 AM IST",
         "summary": "Notion sync: added S.No 8 (Dec 24, r/automation, Posted). Impressions, upvotes and comments are blank in Notion. No other post changes, and no qualified leads in the Notion doc."
+      },
+      {
+        "date": "2026-12-27",
+        "time_ist": "3:30 PM IST",
+        "summary": "Added 1 qualified lead, u/Signal-Abroad4380 (inbound Reddit DM from r/claudecode, Dec 27, 2026), with two DM screenshots as proof."
       }
     ],
     "notion_source": {
@@ -300,5 +305,37 @@
     "referrals": [],
     "daily_basis": "Derived from the Notion tracker: each day's row holds the impressions, upvotes and comments of the post(s) dated that day. It is not a separate day-by-day analytics export."
   },
-  "leads": []
+  "leads": [
+    {
+      "id": "l1",
+      "handle": "u/Signal-Abroad4380",
+      "name": null,
+      "profile": "402 karma · redditor for 6m 4d",
+      "company": null,
+      "context": "Runs an MCP server where agents keep bailing halfway through setup; no visibility into whether it's auth or docs. Asked what AgentRail is and asked for the link.",
+      "source_post_id": "p5",
+      "source_subreddit": "r/claudecode",
+      "source_note": "Saw the r/claudecode post about the 200 ok webhook thing",
+      "channel": "Inbound Reddit DM",
+      "direction": "inbound",
+      "handled_by": "u/Substantial_Zone_289",
+      "status": "Replied",
+      "outcome": "Link shared (agentrail.co). Replied: \"bet, I'll check it out this week\"",
+      "qualified": true,
+      "date": "2026-12-27",
+      "reached_out_date": null,
+      "last_touch": "2026-12-27",
+      "notes": "Inbound DM on Dec 27, 2026, answered by u/Substantial_Zone_289.",
+      "proof": [
+        {
+          "src": "assets/leads/signal-abroad4380-profile.jpg",
+          "label": "Profile & opening DM"
+        },
+        {
+          "src": "assets/leads/signal-abroad4380-dm.jpg",
+          "label": "Full DM thread"
+        }
+      ]
+    }
+  ]
 }
