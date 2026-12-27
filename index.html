@@ -176,6 +176,11 @@ body.lb-open{overflow:hidden}
   .proof-btn img{height:220px}
   .proof-btn .cap{flex-direction:column;align-items:flex-start;gap:2px}
 }
+
+.lead-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;font-size:14px;color:#d4d4d4}
+.lead-line .lead-handle{font-size:16px;font-weight:700;color:#e5e5e5}
+.lead-line .dot{color:#8a8a8a}
+.proof{margin-top:12px;padding-top:0;border-top:0}
 </style>
 </head>
 <body>
@@ -186,10 +191,6 @@ body.lb-open{overflow:hidden}
       <div>
         <h1>AgentRail Reddit Dashboard</h1>
       </div>
-    </div>
-    <div class="meta-right">
-      <div class="badge" id="updatedBadge">Last updated: —</div>
-      <div class="badge warn" id="statusBadge" hidden>Awaiting data</div>
     </div>
   </header>
 
@@ -206,21 +207,21 @@ body.lb-open{overflow:hidden}
   <section class="tab active" id="tab-overview">
     <div class="kpis" id="kpis"></div>
     <div class="grid2">
-      <div class="card"><h2>Performance over time <span class="muted" id="ovTrendNote"></span></h2><div id="ovTrend"></div></div>
+      <div class="card"><h2>Performance over time</h2><div id="ovTrend"></div></div>
       <div class="card"><h2>Lead status</h2><div id="ovLeadStatus"></div></div>
     </div>
-    <div class="card"><h2>Top posts <span class="muted">by impressions</span></h2><div id="ovTopPosts"></div></div>
+    <div class="card"><h2>Top posts</h2><div id="ovTopPosts"></div></div>
   </section>
 
   <!-- POSTS -->
   <section class="tab" id="tab-posts">
     <div class="card">
-      <h2>Reddit posts <span class="muted" id="postsSummary"></span></h2>
+      <h2>Reddit posts</h2>
       <div class="toolbar">
-        <input type="search" id="postSearch" placeholder="Search title, subreddit, topic, notes…">
+        <input type="search" id="postSearch" placeholder="Search">
         <select id="postSub"><option value="">All subreddits</option></select>
         <select id="postStatus"><option value="">All statuses</option></select>
-        <span class="count" id="postCount"></span>
+        
       </div>
       <div id="postsTable"></div>
     </div>
@@ -236,7 +237,7 @@ body.lb-open{overflow:hidden}
       <div id="anTrend"></div>
     </div>
     <div class="grid2">
-      <div class="card"><h2>Subreddit breakdown <span class="muted">impressions</span></h2><div id="subBreakdown" class="bars"></div></div>
+      <div class="card"><h2>Subreddits</h2><div id="subBreakdown" class="bars"></div></div>
       <div class="card"><h2>Engagement summary</h2><div id="engSummary"></div></div>
     </div>
     <div class="grid2" id="utmRefGrid">
@@ -248,15 +249,15 @@ body.lb-open{overflow:hidden}
   <!-- LEADS -->
   <section class="tab" id="tab-leads">
     <div class="kpis" id="leadKpis"></div>
-    <div class="card"><h2>Outreach funnel <span class="muted">click a stage to filter</span></h2><div class="funnel" id="funnel"></div></div>
+    <div class="card"><h2>Funnel</h2><div class="funnel" id="funnel"></div></div>
     <div class="card">
       <h2>Leads</h2>
       <div class="toolbar">
-        <input type="search" id="leadSearch" placeholder="Search handle, company, source, notes…">
+        <input type="search" id="leadSearch" placeholder="Search">
         <select id="leadStatus"><option value="">All statuses</option></select>
         <select id="leadSub"><option value="">All source subreddits</option></select>
         <select id="leadChannel"><option value="">All channels</option></select>
-        <span class="count" id="leadCount"></span>
+        
       </div>
       <div id="leadsTable"></div>
     </div>
@@ -292,7 +293,7 @@ body.lb-open{overflow:hidden}
   function fmtDate(d){ if(!d) return "—"; var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d); if(!m) return esc(d); var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; return months[+m[2]-1]+" "+(+m[3])+", "+m[1]; }
   function pillClass(s){ var c=String(s||"").replace(/\s+/g,""); return c || "other"; }
   function pill(s){ return s ? '<span class="pill '+esc(pillClass(s))+'">'+esc(s)+'</span>' : '<span class="muted">—</span>'; }
-  function empty(title, msg){ return '<div class="empty"><div class="tag">Awaiting data</div><div class="t">'+esc(title)+'</div><div>'+esc(msg)+'</div></div>'; }
+  function empty(title, msg){ return '<div class="empty">—</div>'; }
   function uniq(arr){ var seen={}, out=[]; arr.forEach(function(x){ if(x && !seen[x]){seen[x]=1; out.push(x);} }); return out.sort(); }
   function fillSelect(sel, values, prefix){ values.forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=(prefix||"")+v; sel.appendChild(o); }); }
   function link(url, text){ if(!url) return esc(text); var safe=/^https?:\/\//i.test(url)?url:null; return safe ? '<a href="'+esc(safe)+'" target="_blank" rel="noopener">'+esc(text)+'</a>' : esc(text); }
@@ -311,9 +312,6 @@ body.lb-open{overflow:hidden}
     var postById = {}; posts.forEach(function(p){ if(p.id) postById[p.id]=p; });
 
     // Header
-    document.getElementById("updatedBadge").innerHTML = "Last updated: <b>"+esc(meta.last_updated_label || meta.last_updated || "—")+"</b>";
-    var awaiting = posts.length===0 && leads.length===0 && daily.length===0;
-    if(awaiting) document.getElementById("statusBadge").hidden=false;
 
 
     // Derived metrics
@@ -343,14 +341,14 @@ body.lb-open{overflow:hidden}
       return replied.length+" replied of "+reached.length+" reached";
     }
     // KPI cards
-    function kpi(label, value, hint, cls){ return '<div class="kpi '+(cls||'')+'"><div class="label">'+esc(label)+'</div><div class="value">'+value+'</div><div class="hint">'+esc(hint||"")+'</div></div>'; }
+    function kpi(label, value, hint, cls){ return '<div class="kpi '+(cls||'')+'"><div class="label">'+esc(label)+'</div><div class="value">'+value+'</div></div>'; }
     var awaitingHint = "Awaiting data";
     document.getElementById("kpis").innerHTML =
       kpi("Total posts", posts.length, posts.length? uniq(posts.map(function(p){return p.subreddit;})).length+" subreddits" : awaitingHint, "o") +
       kpi("Total impressions", fmt(totalViews), totalViews==null? awaitingHint : (posts.filter(function(p){return num(p.views)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.views)!=null;}).length+" of "+posts.length+" posts" : "Across all posts"), "") +
       kpi("Upvotes", fmt(totalUp), totalUp==null? awaitingHint : (posts.filter(function(p){return num(p.upvotes)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.upvotes)!=null;}).length+" of "+posts.length+" posts" : "Total upvotes"), "g") +
       kpi("Comments", fmt(totalComments), totalComments==null? awaitingHint : (posts.filter(function(p){return num(p.comments)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.comments)!=null;}).length+" of "+posts.length+" posts" : "Total comments"), "t") +
-      kpi("Qualified leads reached out", leads.length? reached.length : "0", leads.length? reachedHint() : awaitingHint, "p") +
+      kpi("Qualified leads", qualified.length, "", "p") +
       kpi("Reply rate", leads.length? fmtPct(pct(replied.length, reached.length)) : "—", leads.length? replyHint() : awaitingHint, "y") +
       kpi("Conversion rate", leads.length? fmtPct(pct(closed.length, reached.length)) : "—", leads.length? (reached.length? closed.length+" closed of "+reached.length+" reached" : "No outbound outreach recorded") : awaitingHint, "g");
 
@@ -475,7 +473,6 @@ body.lb-open{overflow:hidden}
     var renderPosts = makeTable({
       target:"postsTable", total:posts.length, defaultSort:"date",
       emptyTitle:"No Reddit posts yet", emptyMsg:"AgentRail's Reddit posts (title, subreddit, link, date, status, upvotes, comments, views, clicks) will appear here after the first daily drop.",
-      onCount:function(n){ document.getElementById("postCount").textContent = posts.length ? n+" of "+posts.length+" posts" : ""; },
       rows:function(){
         var q=document.getElementById("postSearch").value.trim().toLowerCase();
         var sub=document.getElementById("postSub").value, st=document.getElementById("postStatus").value;
@@ -489,7 +486,7 @@ body.lb-open{overflow:hidden}
       cols:[
         {key:"notion_sno", label:"S.No", num:true, sortVal:function(p){ return num(p.notion_sno); }, render:function(p){ return p.notion_sno==null ? '<span class="muted">—</span>' : esc(p.notion_sno); }},
         {key:"date", label:"Date", render:function(p){ return fmtDate(p.date)+(p.time_ist?'<div class="muted" style="font-size:11.5px">'+esc(p.time_ist)+'</div>':""); }},
-        {key:"title", label:"Title", cls:"title", render:function(p){ return link(p.url, p.title||"(untitled)")+(p.notes?'<div class="muted" style="font-size:12px;font-weight:400">'+esc(p.notes)+'</div>':""); }},
+        {key:"title", label:"Title", cls:"title", render:function(p){ return link(p.url, p.title||"(untitled)"); }},
         {key:"subreddit", label:"Subreddit", render:function(p){ return esc(p.subreddit||"—"); }},
         {key:"status", label:"Status", render:function(p){ return pill(p.status); }},
         {key:"views", label:"Impressions", num:true, sortVal:function(p){return num(p.views);}, render:function(p){ return fmt(num(p.views)); }},
@@ -499,7 +496,6 @@ body.lb-open{overflow:hidden}
     });
     ["postSearch","postSub","postStatus"].forEach(function(id){ var e=document.getElementById(id); e.addEventListener("input", renderPosts); e.addEventListener("change", renderPosts); });
     renderPosts();
-    document.getElementById("postsSummary").textContent = posts.length ? posts.length+" total" : "";
 
     // ---------- Analytics ----------
     if(!utm.length && !refs.length){ var ug=document.getElementById("utmRefGrid"); if(ug) ug.style.display="none"; }
@@ -528,7 +524,7 @@ body.lb-open{overflow:hidden}
       var avgUp = nUp && totalUp!=null ? (totalUp/nUp) : null;
       var avgC = nC && totalComments!=null ? (totalComments/nC) : null;
       var avgV = nV && totalViews!=null ? (totalViews/nV) : null;
-      function cov(n){ return posts.length && n<posts.length ? ' <span class="muted" style="font-weight:400">('+n+' of '+posts.length+' posts recorded)</span>' : ''; }
+      function cov(n){ return ""; }
       var signups = sum(daily,"signups");
       if(!posts.length && !daily.length){ el.innerHTML = empty("No engagement data yet", "Averages per post, live post count and signups will be summarised here."); return; }
       el.innerHTML = '<div class="kv">'+
@@ -610,43 +606,33 @@ body.lb-open{overflow:hidden}
     function renderLeadsTable(){
       var el = document.getElementById("leadsTable");
       if(!leads.length){
-        document.getElementById("leadCount").textContent = "";
         el.innerHTML = empty("No qualified leads yet", "Qualified leads reached out to, with their source post, channel, status and notes, will be tracked here.");
         return;
       }
       var rows = leads.filter(leadMatches);
-      document.getElementById("leadCount").textContent = rows.length+" of "+leads.length+" lead"+(leads.length===1?"":"s");
       if(!rows.length){
         el.innerHTML = '<div class="empty"><div class="t">No leads match the current filters.</div></div>';
         return;
       }
       el.innerHTML = '<div class="lead-cards">'+rows.map(function(l){
         var p = postById[l.source_post_id];
-        var source = esc(l.source_subreddit || (p && p.subreddit) || "—");
-        if(p) source += '<div style="font-size:12.5px;margin-top:2px">'+link(p.url, p.title)+'</div>';
-        if(l.source_note) source += '<div class="muted" style="font-size:12.5px;margin-top:2px">'+esc(l.source_note)+'</div>';
-        var channel = esc(l.channel || "—");
-        if(l.handled_by) channel += '<div class="muted" style="font-size:12.5px;margin-top:2px">Replied from '+esc(l.handled_by)+'</div>';
+        var source = l.source_subreddit || (p && p.subreddit) || "";
+        var d = l.date || l.last_touch || "";
+        var dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
+        var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        var shortDate = dm ? months[+dm[2]-1]+" "+(+dm[3]) : (d || "");
+        var bits = [l.handle||l.name||"—", source, shortDate, l.status||""].filter(Boolean);
         var proofs = proofList(l);
         var proofHtml = "";
         if(proofs.length){
-          proofHtml = '<div class="proof"><div class="proof-h">Proof · '+proofs.length+' screenshot'+(proofs.length===1?"":"s")+'</div><div class="proof-strip">'+
+          proofHtml = '<div class="proof"><div class="proof-strip">'+
             proofs.map(function(pr, i){
-              return '<button type="button" class="proof-btn" data-lead="'+esc(l.id||l.handle||"")+'" data-i="'+i+'" aria-label="Open '+esc(pr.label||"screenshot")+'">'+
+              return '<button type="button" class="proof-btn" data-lead="'+esc(l.id||l.handle||"")+'" data-i="'+i+'" aria-label="'+esc(pr.label||"Screenshot")+'">'+
                 '<img src="'+esc(pr.src)+'" alt="'+esc((pr.label||"Proof")+" for "+(l.handle||"lead"))+'" loading="lazy">'+
-                '<span class="cap"><span>'+esc(pr.label||"Screenshot")+'</span><small>View</small></span></button>';
+                '</button>';
             }).join("")+'</div></div>';
         }
-        return '<article class="lead-card">'+
-          '<div class="lead-head"><div><div class="lead-handle">'+esc(l.handle||l.name||"—")+'</div>'+
-          (l.profile?'<div class="lead-profile">'+esc(l.profile)+'</div>':"")+'</div>'+pill(l.status)+'</div>'+
-          '<div class="lead-grid">'+
-            field("Date", fmtDate(l.date || l.last_touch))+
-            field("Channel", channel)+
-            field("Source", source, true)+
-            field("Context", l.context ? esc(l.context) : "—", true)+
-            field("Outcome", l.outcome ? esc(l.outcome) : (l.notes ? esc(l.notes) : "—"), true)+
-          '</div>'+proofHtml+'</article>';
+        return '<article class="lead-card"><div class="lead-line">'+bits.map(function(b,i){ return (i?'<span class="dot">·</span>':'')+'<span'+(i===0?' class="lead-handle"':'')+'>'+esc(b)+'</span>'; }).join("")+'</div>'+proofHtml+'</article>';
       }).join("")+'</div>';
       el.querySelectorAll(".proof-btn").forEach(function(btn){
         btn.addEventListener("click", function(){ openLightbox(btn.dataset.lead, +btn.dataset.i); });
