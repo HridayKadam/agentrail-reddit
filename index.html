@@ -206,10 +206,7 @@ body.lb-open{overflow:hidden}
   <!-- OVERVIEW -->
   <section class="tab active" id="tab-overview">
     <div class="kpis" id="kpis"></div>
-    <div class="grid2">
-      <div class="card"><h2>Performance over time</h2><div id="ovTrend"></div></div>
-      <div class="card"><h2>Lead status</h2><div id="ovLeadStatus"></div></div>
-    </div>
+    <div class="card"><h2>Performance over time</h2><div id="ovTrend"></div></div>
     <div class="card"><h2>Top posts</h2><div id="ovTopPosts"></div></div>
   </section>
 
@@ -417,12 +414,6 @@ body.lb-open{overflow:hidden}
 
     // Lead status (overview)
     function statusCounts(){ var m={}; leadStatuses.forEach(function(s){ m[s]=0; }); leads.forEach(function(l){ var s=l.status||"Identified"; m[s]=(m[s]||0)+1; }); return m; }
-    (function(){
-      var el=document.getElementById("ovLeadStatus");
-      if(!leads.length){ el.innerHTML = empty("No leads yet", "Qualified leads and their outreach status will show here."); return; }
-      var m=statusCounts(); var max=Math.max.apply(null, Object.keys(m).map(function(k){return m[k];}).concat([1]));
-      el.innerHTML = '<div class="bars">'+Object.keys(m).map(function(k){ return '<div class="row"><div>'+pill(k)+'</div><div class="track"><i style="width:'+(m[k]/max*100)+'%"></i></div><div class="v">'+m[k]+'</div></div>'; }).join("")+'</div>';
-    })();
 
     // Top posts
     (function(){
