@@ -4,8 +4,8 @@ window.AGENTRAIL_DATA = {
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-27T15:30:00+05:30",
-    "last_updated_label": "3:30 PM IST, Dec 27, 2026",
+    "last_updated": "2026-12-28T10:16:43+05:30",
+    "last_updated_label": "10:16 AM IST, Dec 28, 2026",
     "timezone": "Asia/Calcutta (IST)",
     "data_status": "active",
     "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. 1 qualified lead (inbound Reddit DM, Dec 27, 2026) added from DM screenshots supplied by Hriday. The Notion doc has no UTM or referral data, so those sections stay awaiting data.",
@@ -41,6 +41,11 @@ window.AGENTRAIL_DATA = {
         "date": "2026-12-27",
         "time_ist": "3:30 PM IST",
         "summary": "Added 1 qualified lead, u/Signal-Abroad4380 (inbound Reddit DM from r/claudecode, Dec 27, 2026), with two DM screenshots as proof."
+      },
+      {
+        "date": "2026-12-28",
+        "time_ist": "10:16 AM IST",
+        "summary": "Notion sync: recorded 1,700 impressions for S.No 8 (Dec 24, r/automation). No other post changes, and no qualified leads in the Notion doc."
       }
     ],
     "notion_source": {
@@ -207,12 +212,12 @@ window.AGENTRAIL_DATA = {
       "url": "https://www.reddit.com/r/automation/s/fPHxkJhxtA",
       "type": "Post",
       "status": "Posted",
-      "views": null,
-      "impressions": null,
+      "views": 1700,
+      "impressions": 1700,
       "upvotes": null,
       "comments": null,
       "clicks": null,
-      "notes": "Not recorded in Notion: impressions, upvotes, comments"
+      "notes": "Not recorded in Notion: upvotes, comments"
     }
   ],
   "analytics": {
@@ -291,7 +296,7 @@ window.AGENTRAIL_DATA = {
       },
       {
         "date": "2026-12-24",
-        "views": null,
+        "views": 1700,
         "upvotes": null,
         "comments": null,
         "clicks": null,
