@@ -79,9 +79,7 @@ td.title{min-width:240px;font-weight:500}
 .pill.Finaldraft,.pill.Needscheck{background:#1f1f1f;color:#cccccc;border-color:#3d3d3d}
 .pill.Skipped{background:#141414;color:#8a8a8a;border-color:#2e2e2e}
 .pill.Draft,.pill.Locked,.pill.other{background:#1a1a1a;color:#9e9e9e;border-color:#333333}
-.funnel{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-@media (max-width:900px){.funnel{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:520px){.funnel{grid-template-columns:repeat(2,1fr)}}
+.funnel{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,240px));gap:10px}
 .fstep{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:border-color .15s}
 .fstep:hover,.fstep.active{border-color:var(--accent2)}
 .fstep .n{font-size:22px;font-weight:700;margin-top:6px}
@@ -552,12 +550,11 @@ body.lb-open{overflow:hidden}
     ], "No referral data yet", "Referral sessions from Reddit and other sources will be listed here.");
 
     // ---------- Leads ----------
+    // Reached out is a reported total (data.leads_summary.reached_out) when supplied; otherwise counted from the leads.
+    var reachedOutDisplay = (data.leads_summary && num(data.leads_summary.reached_out)!=null) ? num(data.leads_summary.reached_out) : (leads.length? reached.length : "0");
     document.getElementById("leadKpis").innerHTML =
-      kpi("Qualified leads", leads.length? qualified.length : "0", leads.length? (qualified.filter(function(l){return l.direction==="inbound";}).length ? qualified.filter(function(l){return l.direction==="inbound";}).length+" inbound" : "Total qualified") : awaitingHint, "p") +
-      kpi("Reached out", leads.length? reached.length : "0", leads.length? (reached.length ? fmtPct(pct(reached.length, qualified.length))+" of qualified" : "No outbound outreach recorded") : awaitingHint, "o") +
-      kpi("Replied", leads.length? replied.length : "0", leads.length? (reached.length ? "Reply rate "+fmtPct(pct(replied.length, reached.length)) : replied.length+" replied") : awaitingHint, "t") +
-      kpi("Calls booked", leads.length? booked.length : "0", leads.length? "" : awaitingHint, "y") +
-      kpi("Closed", leads.length? closed.length : "0", leads.length? "Conversion "+fmtPct(pct(closed.length, reached.length)) : awaitingHint, "g");
+      kpi("Qualified leads", leads.length? qualified.length : "0", "", "p") +
+      kpi("Reached out", reachedOutDisplay, "", "o");
 
     var leadStatusSel = document.getElementById("leadStatus");
     fillSelect(leadStatusSel, uniq(leadStatuses.concat(leads.map(function(l){return l.status;}))));
@@ -565,14 +562,7 @@ body.lb-open{overflow:hidden}
     fillSelect(document.getElementById("leadChannel"), uniq(leads.map(function(l){return l.channel;})));
 
     function renderFunnel(){
-      var m=statusCounts(); var max=Math.max.apply(null, Object.keys(m).map(function(k){return m[k];}).concat([1]));
-      var active=leadStatusSel.value;
-      document.getElementById("funnel").innerHTML = leadStatuses.map(function(s){
-        return '<div class="fstep'+(active===s?" active":"")+'" data-s="'+esc(s)+'">'+pill(s)+'<div class="n">'+(m[s]||0)+'</div><div class="bar"><i style="width:'+((m[s]||0)/max*100)+'%"></i></div></div>';
-      }).join("");
-      document.querySelectorAll("#funnel .fstep").forEach(function(f){
-        f.addEventListener("click", function(){ leadStatusSel.value = (leadStatusSel.value===f.dataset.s) ? "" : f.dataset.s; renderLeads(); renderFunnel(); });
-      });
+      document.getElementById("funnel").innerHTML = '<div class="fstep"><div class="label" style="color:var(--muted);font-size:12.5px;font-weight:500">Qualified Leads</div><div class="n">'+qualified.length+'</div><div class="bar"><i style="width:'+(qualified.length?100:0)+'%"></i></div></div>';
     }
     function proofList(l){
       return Array.isArray(l.proof) ? l.proof.filter(function(x){ return x && x.src && !/^https?:\/\//i.test(x.src) && x.src.indexOf("..")<0; }) : [];

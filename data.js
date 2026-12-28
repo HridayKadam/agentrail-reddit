@@ -343,5 +343,8 @@ window.AGENTRAIL_DATA = {
         }
       ]
     }
-  ]
+  ],
+  "leads_summary": {
+    "reached_out": 20
+  }
 };
