@@ -4,8 +4,8 @@ window.AGENTRAIL_DATA = {
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-28T10:16:43+05:30",
-    "last_updated_label": "10:16 AM IST, Dec 28, 2026",
+    "last_updated": "2026-12-29T04:45:11+05:30",
+    "last_updated_label": "4:45 AM IST, Dec 29, 2026",
     "timezone": "Asia/Calcutta (IST)",
     "data_status": "active",
     "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. 1 qualified lead (inbound Reddit DM, Dec 27, 2026) added from DM screenshots supplied by Hriday. The Notion doc has no UTM or referral data, so those sections stay awaiting data.",
@@ -14,7 +14,7 @@ window.AGENTRAIL_DATA = {
       "Slack (FOMO workspace and Phonefarm Reddit workspace): no AgentRail messages.",
       "Gmail: only two Nov 2026 meeting invites with the AgentRail team. No posts, analytics or leads.",
       "Web / Reddit search: only an unrelated same-name project (a Cloudflare Worker posted to r/coolgithubprojects on Jun 4, 2026), which is excluded.",
-      "Notion 'Agentrail Reddit post tracker' (https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3): 7 posts (S.No 2-8) with subreddit, date, link, status, impressions, upvotes, comments. No leads, UTM or referral data."
+      "Notion 'Agentrail Reddit post tracker' (https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3): 9 posts (S.No 2-10) with subreddit, date, link, status, impressions, upvotes, comments. No leads, UTM or referral data."
     ],
     "update_log": [
       {
@@ -46,13 +46,18 @@ window.AGENTRAIL_DATA = {
         "date": "2026-12-28",
         "time_ist": "10:16 AM IST",
         "summary": "Notion sync: recorded 1,700 impressions for S.No 8 (Dec 24, r/automation). No other post changes, and no qualified leads in the Notion doc."
+      },
+      {
+        "date": "2026-12-29",
+        "time_ist": "4:45 AM IST",
+        "summary": "Notion sync: updated existing post metrics and added S.No 9 and 10 (9 posts total). No lead data in the Notion doc; existing leads preserved."
       }
     ],
     "notion_source": {
       "title": "Agentrail Reddit post tracker",
       "url": "https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3",
       "type": "database (table view)",
-      "rows": 7,
+      "rows": 9,
       "columns": [
         "S.No",
         "Title",
@@ -116,10 +121,10 @@ window.AGENTRAIL_DATA = {
       "url": "https://www.reddit.com/r/AI_Agents/s/x9aroxLSGh",
       "type": "Post",
       "status": "Posted",
-      "views": 3100,
-      "impressions": 3100,
+      "views": 3500,
+      "impressions": 3500,
       "upvotes": 17,
-      "comments": 24,
+      "comments": 25,
       "clicks": null,
       "notes": ""
     },
@@ -132,10 +137,10 @@ window.AGENTRAIL_DATA = {
       "url": "https://www.reddit.com/r/ClaudeAI/s/QBcCopaFB6",
       "type": "Post",
       "status": "Posted",
-      "views": 20000,
-      "impressions": 20000,
-      "upvotes": 13,
-      "comments": 16,
+      "views": 25000,
+      "impressions": 25000,
+      "upvotes": 38,
+      "comments": 20,
       "clicks": null,
       "notes": ""
     },
@@ -150,10 +155,10 @@ window.AGENTRAIL_DATA = {
       "status": "Posted",
       "views": 1700,
       "impressions": 1700,
-      "upvotes": 8,
-      "comments": null,
+      "upvotes": 5,
+      "comments": 6,
       "clicks": null,
-      "notes": "Not recorded in Notion: comments"
+      "notes": ""
     },
     {
       "id": "p5",
@@ -166,7 +171,7 @@ window.AGENTRAIL_DATA = {
       "status": "Posted",
       "views": 2200,
       "impressions": 2200,
-      "upvotes": 4,
+      "upvotes": 9,
       "comments": 9,
       "clicks": null,
       "notes": ""
@@ -182,10 +187,10 @@ window.AGENTRAIL_DATA = {
       "status": "Posted",
       "views": 6000,
       "impressions": 6000,
-      "upvotes": null,
-      "comments": null,
+      "upvotes": 10,
+      "comments": 7,
       "clicks": null,
-      "notes": "Not recorded in Notion: upvotes, comments"
+      "notes": ""
     },
     {
       "id": "p7",
@@ -198,10 +203,10 @@ window.AGENTRAIL_DATA = {
       "status": "Posted",
       "views": 2000,
       "impressions": 2000,
-      "upvotes": null,
-      "comments": null,
+      "upvotes": 2,
+      "comments": 3,
       "clicks": null,
-      "notes": "Not recorded in Notion: upvotes, comments"
+      "notes": ""
     },
     {
       "id": "p8",
@@ -214,19 +219,51 @@ window.AGENTRAIL_DATA = {
       "status": "Posted",
       "views": 1700,
       "impressions": 1700,
-      "upvotes": null,
-      "comments": null,
+      "upvotes": 11,
+      "comments": 40,
       "clicks": null,
-      "notes": "Not recorded in Notion: upvotes, comments"
+      "notes": ""
+    },
+    {
+      "id": "p9",
+      "notion_sno": 9,
+      "date": "2026-12-28",
+      "title": "when claude code drops a tool and picks a different one for you, do you ever find out why?",
+      "subreddit": "r/claudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/s/hDbyTKp3HV",
+      "type": "Post",
+      "status": "Posted",
+      "views": 2000,
+      "impressions": 2000,
+      "upvotes": 10,
+      "comments": 10,
+      "clicks": null,
+      "notes": ""
+    },
+    {
+      "id": "p10",
+      "notion_sno": 10,
+      "date": "2026-12-15",
+      "title": "your captcha can\u2019t tell a developer\u2019s coding agent  from a credit farming swarm and i that\u2019s a bigger prob",
+      "subreddit": "r/claudecode",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ykyyhe/your_captcha_cant_tell_a_developers_coding_agent/?share_id=0LuSUq15rRGyfGojOVdfE&utm_content=1&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1",
+      "type": "Post",
+      "status": "Posted",
+      "views": 1000,
+      "impressions": 1000,
+      "upvotes": 0,
+      "comments": 5,
+      "clicks": null,
+      "notes": ""
     }
   ],
   "analytics": {
     "daily": [
       {
         "date": "2026-12-13",
-        "views": 3100,
+        "views": 3500,
         "upvotes": 17,
-        "comments": 24,
+        "comments": 25,
         "clicks": null,
         "signups": null,
         "post_ids": [
@@ -235,10 +272,22 @@ window.AGENTRAIL_DATA = {
         "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
       },
       {
+        "date": "2026-12-15",
+        "views": 1000,
+        "upvotes": 0,
+        "comments": 5,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p10"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
         "date": "2026-12-18",
-        "views": 20000,
-        "upvotes": 13,
-        "comments": 16,
+        "views": 25000,
+        "upvotes": 38,
+        "comments": 20,
         "clicks": null,
         "signups": null,
         "post_ids": [
@@ -249,8 +298,8 @@ window.AGENTRAIL_DATA = {
       {
         "date": "2026-12-19",
         "views": 1700,
-        "upvotes": 8,
-        "comments": null,
+        "upvotes": 5,
+        "comments": 6,
         "clicks": null,
         "signups": null,
         "post_ids": [
@@ -261,7 +310,7 @@ window.AGENTRAIL_DATA = {
       {
         "date": "2026-12-20",
         "views": 2200,
-        "upvotes": 4,
+        "upvotes": 9,
         "comments": 9,
         "clicks": null,
         "signups": null,
@@ -273,8 +322,8 @@ window.AGENTRAIL_DATA = {
       {
         "date": "2026-12-21",
         "views": 6000,
-        "upvotes": null,
-        "comments": null,
+        "upvotes": 10,
+        "comments": 7,
         "clicks": null,
         "signups": null,
         "post_ids": [
@@ -285,8 +334,8 @@ window.AGENTRAIL_DATA = {
       {
         "date": "2026-12-22",
         "views": 2000,
-        "upvotes": null,
-        "comments": null,
+        "upvotes": 2,
+        "comments": 3,
         "clicks": null,
         "signups": null,
         "post_ids": [
@@ -297,12 +346,24 @@ window.AGENTRAIL_DATA = {
       {
         "date": "2026-12-24",
         "views": 1700,
-        "upvotes": null,
-        "comments": null,
+        "upvotes": 11,
+        "comments": 40,
         "clicks": null,
         "signups": null,
         "post_ids": [
           "p8"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-28",
+        "views": 2000,
+        "upvotes": 10,
+        "comments": 10,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p9"
         ],
         "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
       }
@@ -316,7 +377,7 @@ window.AGENTRAIL_DATA = {
       "id": "l1",
       "handle": "u/Signal-Abroad4380",
       "name": null,
-      "profile": "402 karma · redditor for 6m 4d",
+      "profile": "402 karma \u00b7 redditor for 6m 4d",
       "company": null,
       "context": "Runs an MCP server where agents keep bailing halfway through setup; no visibility into whether it's auth or docs. Asked what AgentRail is and asked for the link.",
       "source_post_id": "p5",

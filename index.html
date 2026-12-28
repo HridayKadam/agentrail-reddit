@@ -339,7 +339,7 @@ body.lb-open{overflow:hidden}
     function kpi(label, value, hint, cls){ return '<div class="kpi '+(cls||'')+'"><div class="label">'+esc(label)+'</div><div class="value">'+value+'</div></div>'; }
     var awaitingHint = "Awaiting data";
     document.getElementById("kpis").innerHTML =
-      kpi("Total posts", posts.length, posts.length? uniq(posts.map(function(p){return p.subreddit;})).length+" subreddits" : awaitingHint, "o") +
+      kpi("Total posts", posts.length, posts.length? uniq(posts.map(function(p){return p.subreddit?p.subreddit.toLowerCase():p.subreddit;})).length+" subreddits" : awaitingHint, "o") +
       kpi("Total impressions", fmt(totalViews), totalViews==null? awaitingHint : (posts.filter(function(p){return num(p.views)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.views)!=null;}).length+" of "+posts.length+" posts" : "Across all posts"), "") +
       kpi("Upvotes", fmt(totalUp), totalUp==null? awaitingHint : (posts.filter(function(p){return num(p.upvotes)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.upvotes)!=null;}).length+" of "+posts.length+" posts" : "Total upvotes"), "g") +
       kpi("Comments", fmt(totalComments), totalComments==null? awaitingHint : (posts.filter(function(p){return num(p.comments)!=null;}).length<posts.length ? "Recorded for "+posts.filter(function(p){return num(p.comments)!=null;}).length+" of "+posts.length+" posts" : "Total comments"), "t") +
@@ -457,7 +457,7 @@ body.lb-open{overflow:hidden}
     function hay(obj, fields){ return fields.map(function(f){ return obj[f]==null?"":obj[f]; }).join(" ").toLowerCase(); }
 
     // ---------- Posts ----------
-    fillSelect(document.getElementById("postSub"), uniq(posts.map(function(p){return p.subreddit;})));
+    fillSelect(document.getElementById("postSub"), uniq(posts.map(function(p){return p.subreddit;})).filter(function(s,i,a){return a.findIndex(function(t){return String(t).toLowerCase()===String(s).toLowerCase();})===i;}));
     fillSelect(document.getElementById("postStatus"), uniq(postStatuses.concat(posts.map(function(p){return p.status;}))));
     var renderPosts = makeTable({
       target:"postsTable", total:posts.length, defaultSort:"date",
@@ -466,7 +466,7 @@ body.lb-open{overflow:hidden}
         var q=document.getElementById("postSearch").value.trim().toLowerCase();
         var sub=document.getElementById("postSub").value, st=document.getElementById("postStatus").value;
         return posts.filter(function(p){
-          if(sub && p.subreddit!==sub) return false;
+          if(sub && String(p.subreddit||"").toLowerCase()!==sub.toLowerCase()) return false;
           if(st && p.status!==st) return false;
           if(q && hay(p,["title","subreddit","topic","type","status","author","notes","utm_campaign","notion_sno"]).indexOf(q)<0) return false;
           return true;
@@ -499,7 +499,7 @@ body.lb-open{overflow:hidden}
     (function(){
       var el=document.getElementById("subBreakdown");
       if(!posts.length){ el.innerHTML = empty("No subreddit data yet", "Views by subreddit will be compared here."); return; }
-      var m={}; posts.forEach(function(p){ var s=p.subreddit||"(unknown)"; if(!m[s]) m[s]={views:0,posts:0}; m[s].views += num(p.views)||0; m[s].posts++; });
+      var m={}; posts.forEach(function(p){ var s=p.subreddit||"(unknown)"; s=Object.keys(m).find(function(k){return k.toLowerCase()===s.toLowerCase();})||s; if(!m[s]) m[s]={views:0,posts:0}; m[s].views += num(p.views)||0; m[s].posts++; });
       var keys=Object.keys(m).sort(function(a,b){ return m[b].views-m[a].views || m[b].posts-m[a].posts; });
       var max=Math.max.apply(null, keys.map(function(k){return m[k].views;}).concat([1]));
       el.innerHTML = keys.map(function(k){ return '<div class="row"><div>'+esc(k)+' <span class="muted">('+m[k].posts+')</span></div><div class="track"><i style="width:'+(m[k].views/max*100)+'%"></i></div><div class="v">'+fmt(m[k].views)+'</div></div>'; }).join("");
@@ -519,7 +519,7 @@ body.lb-open{overflow:hidden}
       el.innerHTML = '<div class="kv">'+
         '<div>Posts tracked</div><div>'+posts.length+'</div>'+
         '<div>Posted / live posts</div><div>'+live+'</div>'+
-        '<div>Subreddits</div><div>'+uniq(posts.map(function(p){return p.subreddit;})).length+'</div>'+
+        '<div>Subreddits</div><div>'+uniq(posts.map(function(p){return p.subreddit?p.subreddit.toLowerCase():p.subreddit;})).length+'</div>'+
         '<div>Total impressions</div><div>'+fmt(totalViews)+cov(nV)+'</div>'+
         '<div>Avg impressions / post</div><div>'+(avgV==null?"—":fmt(Math.round(avgV)))+'</div>'+
         '<div>Avg upvotes / post</div><div>'+(avgUp==null?"—":avgUp.toFixed(1))+cov(nUp)+'</div>'+
