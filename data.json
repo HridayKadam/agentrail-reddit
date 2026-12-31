@@ -3,8 +3,8 @@
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-29T04:45:11+05:30",
-    "last_updated_label": "4:45 AM IST, Dec 29, 2026",
+    "last_updated": "2026-12-31T10:14:26+05:30",
+    "last_updated_label": "10:14 AM IST, Dec 31, 2026",
     "timezone": "Asia/Calcutta (IST)",
     "data_status": "active",
     "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. 1 qualified lead (inbound Reddit DM, Dec 27, 2026) added from DM screenshots supplied by Hriday. The Notion doc has no UTM or referral data, so those sections stay awaiting data.",
@@ -50,6 +50,11 @@
         "date": "2026-12-29",
         "time_ist": "4:45 AM IST",
         "summary": "Notion sync: updated existing post metrics and added S.No 9 and 10 (9 posts total). No lead data in the Notion doc; existing leads preserved."
+      },
+      {
+        "date": "2026-12-31",
+        "time_ist": "10:14 AM IST",
+        "summary": "Notion sync: recorded 5,000 impressions for S.No 9 (Dec 28, r/claudeAI), up from 2,000. No other post changes, and no lead data in the Notion doc; existing leads preserved."
       }
     ],
     "notion_source": {
@@ -232,8 +237,8 @@
       "url": "https://www.reddit.com/r/ClaudeAI/s/hDbyTKp3HV",
       "type": "Post",
       "status": "Posted",
-      "views": 2000,
-      "impressions": 2000,
+      "views": 5000,
+      "impressions": 5000,
       "upvotes": 10,
       "comments": 10,
       "clicks": null,
@@ -356,7 +361,7 @@
       },
       {
         "date": "2026-12-28",
-        "views": 2000,
+        "views": 5000,
         "upvotes": 10,
         "comments": 10,
         "clicks": null,
