@@ -3,8 +3,8 @@
     "client": "AgentRail",
     "client_site": "https://www.agentrail.co",
     "dashboard": "AgentRail Reddit",
-    "last_updated": "2026-12-31T10:14:26+05:30",
-    "last_updated_label": "10:14 AM IST, Dec 31, 2026",
+    "last_updated": "2027-01-01T10:17:12+05:30",
+    "last_updated_label": "10:17 AM IST, Jan 1, 2027",
     "timezone": "Asia/Calcutta (IST)",
     "data_status": "active",
     "data_status_note": "Posts and per-post impressions, upvotes and comments synced from the Notion doc 'Agentrail Reddit post tracker'. 1 qualified lead (inbound Reddit DM, Dec 27, 2026) added from DM screenshots supplied by Hriday. The Notion doc has no UTM or referral data, so those sections stay awaiting data.",
@@ -13,7 +13,7 @@
       "Slack (FOMO workspace and Phonefarm Reddit workspace): no AgentRail messages.",
       "Gmail: only two Nov 2026 meeting invites with the AgentRail team. No posts, analytics or leads.",
       "Web / Reddit search: only an unrelated same-name project (a Cloudflare Worker posted to r/coolgithubprojects on Jun 4, 2026), which is excluded.",
-      "Notion 'Agentrail Reddit post tracker' (https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3): 9 posts (S.No 2-10) with subreddit, date, link, status, impressions, upvotes, comments. No leads, UTM or referral data."
+      "Notion 'Agentrail Reddit post tracker' (https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3): 10 posts (S.No 2-11) with subreddit, date, link, status, impressions, upvotes, comments. No leads, UTM or referral data."
     ],
     "update_log": [
       {
@@ -55,13 +55,18 @@
         "date": "2026-12-31",
         "time_ist": "10:14 AM IST",
         "summary": "Notion sync: recorded 5,000 impressions for S.No 9 (Dec 28, r/claudeAI), up from 2,000. No other post changes, and no lead data in the Notion doc; existing leads preserved."
+      },
+      {
+        "date": "2027-01-01",
+        "time_ist": "10:17 AM IST",
+        "summary": "Notion sync: added S.No 11 (Dec 30, r/llmdevs, Posted) with 1,600 impressions and 5 comments. Upvotes and Post Link are blank in Notion. No other post changes, and no lead data in the Notion doc; existing leads preserved."
       }
     ],
     "notion_source": {
       "title": "Agentrail Reddit post tracker",
       "url": "https://app.notion.com/p/438944ec3d7c8119ad6cfd051bf1f2c3",
       "type": "database (table view)",
-      "rows": 9,
+      "rows": 10,
       "columns": [
         "S.No",
         "Title",
@@ -259,6 +264,22 @@
       "comments": 5,
       "clicks": null,
       "notes": ""
+    },
+    {
+      "id": "p11",
+      "notion_sno": 11,
+      "date": "2026-12-30",
+      "title": "tracing your own agent is solved. what about seeing other people's agents hit your mcp server or api?",
+      "subreddit": "r/llmdevs",
+      "url": null,
+      "type": "Post",
+      "status": "Posted",
+      "views": 1600,
+      "impressions": 1600,
+      "upvotes": null,
+      "comments": 5,
+      "clicks": null,
+      "notes": ""
     }
   ],
   "analytics": {
@@ -368,6 +389,18 @@
         "signups": null,
         "post_ids": [
           "p9"
+        ],
+        "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
+      },
+      {
+        "date": "2026-12-30",
+        "views": 1600,
+        "upvotes": null,
+        "comments": 5,
+        "clicks": null,
+        "signups": null,
+        "post_ids": [
+          "p11"
         ],
         "basis": "Metrics of the post(s) dated this day, as recorded in Notion"
       }
